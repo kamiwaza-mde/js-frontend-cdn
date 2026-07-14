@@ -1,0 +1,198 @@
+======================================================================
+ Scanning 90 package.json file(s) under: .
+ Dependency sets: all
+======================================================================
+
+### ./Palantir-Leech-Demo/frontend  —  frontend  (3 libs)
+    @types/leaflet	^1.9.21
+    leaflet	^1.9.4
+    react-leaflet	^5.0.0
+
+### ./aftc-ndge/OpenSearch/kamiwaza-extensions-kaizen-main/apps/aftc-analytics/frontend  —  aftc-analytics-frontend  (3 libs)
+    @types/react-plotly.js	^2.6.3
+    plotly.js-cartesian-dist-min	^2.35.2
+    react-plotly.js	^2.6.0
+
+### ./aftc-ndge/OpenSearch/kamiwaza-extensions-kaizen-main/apps/kaizenv3/frontend  —  frontend  (6 libs)
+    @types/cytoscape	^3.31.0
+    @types/cytoscape-fcose	^2.2.5
+    cytoscape	^3.33.2
+    cytoscape-fcose	^2.2.0
+    exceljs	^4.4.0
+    react-pdf	^10.2.0
+
+### ./assessment-path/frontend  —  frontend  (2 libs)
+    chart.js	^4.4.8
+    react-chartjs-2	^5.3.0
+
+### ./genai-asia-platform/apps/document-viewer  —  @platform/document-viewer  (1 libs)
+    react-pdf	^9.1.0
+
+### ./graphiti-explore/graphiti-overwatch/frontend  —  overwatch-frontend  (1 libs)
+    vis-network	^10.0.2
+
+### ./graphiti-explore/graphiti-sales-demo/frontend  —  frontend  (1 libs)
+    vis-network	^10.0.2
+
+### ./kamiwaza-docs/docs  —  kamiwaza-docs  (1 libs)
+    @docusaurus/theme-mermaid	^3.9.2
+
+### ./kamiwaza-docs  —  kamiwaza-docs  (2 libs)
+    @docusaurus/theme-mermaid	^3.9.2
+    pdf-lib	^1.17.1
+
+### ./kamiwaza-extensions-geo-tools/apps/ai-chatbot  —  ai-chatbot  (12 libs)
+    @codemirror/lang-javascript	^6.2.2
+    @codemirror/lang-python	^6.1.6
+    @codemirror/state	^6.5.0
+    @codemirror/theme-one-dark	^6.1.2
+    @codemirror/view	^6.35.3
+    @types/d3-scale	^4.0.9
+    @types/papaparse	^5.3.16
+    codemirror	^6.0.1
+    drizzle-kit	^0.25.0
+    drizzle-orm	^0.34.0
+    framer-motion	^11.3.19
+    papaparse	^5.5.2
+
+### ./kamiwaza-extensions-geo-tools/apps/kaizenv3/frontend  —  frontend  (2 libs)
+    react-pdf	^10.2.0
+    xlsx	^0.18.5
+
+### ./kamiwaza-extensions-geo-tools/tools/tool-logistics-analysis  —  @logistics/mcp-server  (2 libs)
+    @types/papaparse	^5.3.15
+    papaparse	^5.4.1
+
+### ./kamiwaza-extensions-kaizen/apps/kaizenv3/frontend  —  frontend  (6 libs)
+    @types/cytoscape	^3.31.0
+    @types/cytoscape-fcose	^2.2.5
+    cytoscape	^3.33.2
+    cytoscape-fcose	^2.2.0
+    exceljs	^4.4.0
+    react-pdf	^10.2.0
+
+### ./kamiwaza-extensions/apps/ai-chatbot  —  ai-chatbot  (12 libs)
+    @codemirror/lang-javascript	^6.2.2
+    @codemirror/lang-python	^6.1.6
+    @codemirror/state	^6.5.0
+    @codemirror/theme-one-dark	^6.1.2
+    @codemirror/view	^6.35.3
+    @types/d3-scale	^4.0.9
+    @types/papaparse	^5.3.16
+    codemirror	^6.0.1
+    drizzle-kit	^0.25.0
+    drizzle-orm	^0.34.0
+    framer-motion	^11.3.19
+    papaparse	^5.5.2
+
+### ./kamiwaza-extensions/apps/kaizenv3/frontend  —  frontend  (2 libs)
+    react-pdf	^10.2.0
+    xlsx	^0.18.5
+
+### ./kamiwaza/llamacpp/llama.cpp/tools/server/webui  —  webui  (2 libs)
+    dexie	^4.0.11
+    pdfjs-dist	^5.4.54
+
+### ./kz-architecture-viewer  —  kamiwaza-architecture  (2 libs)
+    @xyflow/react	^12.4.0
+    elkjs	^0.11.1
+
+### ./kz-spire/frontend  —  frontend  (3 libs)
+    maplibre-gl	^5.24.0
+    react-map-gl	^8.1.1
+    recharts	^3.8.1
+
+### ./kz-spire/marlog/artifacts/api-server  —  @workspace/api-server  (1 libs)
+    drizzle-orm	catalog:
+
+### ./kz-spire/marlog/artifacts/logistics  —  @workspace/logistics  (2 libs)
+    framer-motion	catalog:
+    recharts	^2.15.2
+
+### ./kz-spire/marlog/lib/db  —  @workspace/db  (3 libs)
+    drizzle-kit	^0.31.9
+    drizzle-orm	catalog:
+    drizzle-zod	^0.8.3
+
+### ./kz-spire/marlog/scripts  —  @workspace/scripts  (1 libs)
+    drizzle-orm	catalog:
+
+### ./link16/apps/link16/frontend  —  link16-web-ui  (3 libs)
+    @types/leaflet	^1.9.12
+    leaflet	^1.9.4
+    react-leaflet	^4.2.1
+
+### ./ontology-appgardern-app-graphrag/frontend  —  frontend  (1 libs)
+    react-force-graph-2d	^1.29.0
+
+### ./ostraca-voice-transcriber/frontend  —  frontend  (1 libs)
+    recharts	^3.7.0
+
+### ./spire/frontend  —  frontend  (3 libs)
+    maplibre-gl	^5.24.0
+    react-map-gl	^8.1.1
+    recharts	^3.8.1
+
+### ./spire/marlog/artifacts/api-server  —  @workspace/api-server  (1 libs)
+    drizzle-orm	catalog:
+
+### ./spire/marlog/artifacts/logistics  —  @workspace/logistics  (2 libs)
+    framer-motion	catalog:
+    recharts	^2.15.2
+
+### ./spire/marlog/lib/db  —  @workspace/db  (3 libs)
+    drizzle-kit	^0.31.9
+    drizzle-orm	catalog:
+    drizzle-zod	^0.8.3
+
+### ./spire/marlog/scripts  —  @workspace/scripts  (1 libs)
+    drizzle-orm	catalog:
+
+======================================================================
+ LIBRARY USAGE ACROSS ALL PROJECTS (most-used first)
+======================================================================
+LIBRARY                                  PROJECTS SAMPLE VERSIONS
+---------------------------------------- -------- ---------------
+drizzle-orm                              8        ^0.34.0, catalog:
+react-pdf                                5        ^10.2.0, ^9.1.0
+recharts                                 5        ^3.8.1, ^2.15.2, ^3.7.0
+drizzle-kit                              4        ^0.25.0, ^0.31.9
+framer-motion                            4        ^11.3.19, catalog:
+@types/papaparse                         3        ^5.3.16, ^5.3.15
+papaparse                                3        ^5.5.2, ^5.4.1
+@codemirror/lang-javascript              2        ^6.2.2
+@codemirror/lang-python                  2        ^6.1.6
+@codemirror/state                        2        ^6.5.0
+@codemirror/theme-one-dark               2        ^6.1.2
+@codemirror/view                         2        ^6.35.3
+@docusaurus/theme-mermaid                2        ^3.9.2
+@types/cytoscape                         2        ^3.31.0
+@types/cytoscape-fcose                   2        ^2.2.5
+@types/d3-scale                          2        ^4.0.9
+@types/leaflet                           2        ^1.9.21, ^1.9.12
+codemirror                               2        ^6.0.1
+cytoscape                                2        ^3.33.2
+cytoscape-fcose                          2        ^2.2.0
+drizzle-zod                              2        ^0.8.3
+exceljs                                  2        ^4.4.0
+leaflet                                  2        ^1.9.4
+maplibre-gl                              2        ^5.24.0
+react-leaflet                            2        ^5.0.0, ^4.2.1
+react-map-gl                             2        ^8.1.1
+vis-network                              2        ^10.0.2
+xlsx                                     2        ^0.18.5
+@types/react-plotly.js                   1        ^2.6.3
+@xyflow/react                            1        ^12.4.0
+chart.js                                 1        ^4.4.8
+dexie                                    1        ^4.0.11
+elkjs                                    1        ^0.11.1
+pdf-lib                                  1        ^1.17.1
+pdfjs-dist                               1        ^5.4.54
+plotly.js-cartesian-dist-min             1        ^2.35.2
+react-chartjs-2                          1        ^5.3.0
+react-force-graph-2d                     1        ^1.29.0
+react-plotly.js                          1        ^2.6.0
+
+======================================================================
+ 39 distinct libraries across 30 project(s).
+======================================================================

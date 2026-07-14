@@ -1,0 +1,101 @@
+# libraries.yaml — the manifest for the offline pseudo-CDN.
+#
+# Each entry pins one or more versions of a package published on npm. The build
+# (scripts/fetch.mjs) resolves every entry against registry.npmjs.org, downloads
+# the exact tarball, verifies its integrity, and extracts it into the archive at
+#   /npm/{name}@{version}/{path...}
+#
+# Version specs:
+#   "1.2.3"    -> pinned exactly (reproducible)
+#   "latest"   -> resolved to the newest published version AT BUILD TIME and then
+#                 written into libraries.lock.json so future builds are reproducible.
+#
+# Optional per-entry key:
+#   prune: dist   -> keep only dist/ and umd/ (+ package.json, LICENSE) to shrink
+#                    the image. Omit to keep the whole package (default, most robust).
+#
+# Versions taken from the fleet inventory (see FINDINGS.md). Several libraries are
+# deliberately multi-version because different projects depend on incompatible majors.
+
+libraries:
+  # --- Charts / plotting ---
+  - name: recharts
+    versions: ["2.15.2", "3.8.1"]        # v2/v3 both in use (breaking API changes)
+  - name: chart.js
+    versions: ["4.4.8"]
+  - name: react-chartjs-2
+    versions: ["5.3.0"]
+  - name: plotly.js-cartesian-dist-min
+    versions: ["2.35.2"]
+  - name: react-plotly.js
+    versions: ["2.6.0"]
+
+  # --- Graph / network visualization ---
+  - name: cytoscape
+    versions: ["3.33.2"]
+  - name: cytoscape-fcose
+    versions: ["2.2.0"]
+  - name: vis-network
+    versions: ["10.0.2"]
+  - name: "@xyflow/react"
+    versions: ["12.4.0"]
+  - name: elkjs
+    versions: ["0.11.1"]
+  - name: react-force-graph-2d
+    versions: ["1.29.0"]
+  - name: d3
+    versions: ["latest"]                 # demonstrates build-time resolve-and-pin
+
+  # --- Geospatial / mapping ---
+  - name: leaflet
+    versions: ["1.9.4"]
+  - name: react-leaflet
+    versions: ["4.2.1", "5.0.0"]         # v4/v5 both in use
+  - name: maplibre-gl
+    versions: ["5.24.0"]
+  - name: react-map-gl
+    versions: ["8.1.1"]
+
+  # --- Data manipulation / spreadsheets ---
+  - name: papaparse
+    versions: ["5.5.2"]
+  - name: xlsx
+    versions: ["0.18.5"]
+  - name: exceljs
+    versions: ["4.4.0"]
+
+  # --- Document / code editors ---
+  - name: codemirror
+    versions: ["6.0.1"]
+  - name: "@codemirror/state"
+    versions: ["6.5.0"]
+  - name: "@codemirror/view"
+    versions: ["6.35.3"]
+  - name: "@codemirror/lang-javascript"
+    versions: ["6.2.2"]
+  - name: "@codemirror/lang-python"
+    versions: ["6.1.6"]
+  - name: "@codemirror/theme-one-dark"
+    versions: ["6.1.2"]
+  - name: pdfjs-dist
+    versions: ["5.4.54"]
+  - name: pdf-lib
+    versions: ["1.17.1"]
+  - name: react-pdf
+    versions: ["9.1.0", "10.2.0"]        # v9/v10 both in use
+
+  # --- Animation ---
+  - name: framer-motion
+    versions: ["11.3.19"]
+
+  # --- Client-side data / DB ---
+  - name: dexie
+    versions: ["4.0.11"]
+
+  # --- Server/edge-side (not browser CDN targets) — uncomment to archive anyway ---
+  # - name: drizzle-orm
+  #   versions: ["0.34.0"]
+  # - name: drizzle-kit
+  #   versions: ["0.31.9"]
+  # - name: drizzle-zod
+  #   versions: ["0.8.3"]

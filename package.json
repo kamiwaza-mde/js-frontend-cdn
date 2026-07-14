@@ -1,0 +1,20 @@
+{
+  "name": "js-frontend-cdn",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline pseudo-CDN: a versioned, searchable archive of frontend JS libraries.",
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "update": "node scripts/fetch.mjs --update",
+    "catalog": "node scripts/build-catalog.mjs",
+    "sbom": "node scripts/lock-to-sbom.mjs",
+    "scan": "node scripts/scan-to-catalog.mjs",
+    "security": "npm run sbom && npm run scan"
+  },
+  "dependencies": {
+    "esbuild": "^0.24.0",
+    "js-yaml": "^4.1.0",
+    "semver": "^7.6.3"
+  }
+}

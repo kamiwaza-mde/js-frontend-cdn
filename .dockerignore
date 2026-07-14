@@ -1,0 +1,8 @@
+node_modules
+srv
+*.tar
+.git
+docs
+*-report.txt
+FINDINGS.md
+find-js-libraries.sh

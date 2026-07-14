@@ -1,0 +1,1935 @@
+======================================================================
+ Scanning 90 package.json file(s) under: .
+ Dependency sets: all
+======================================================================
+
+### ./Palantir-Leech-Demo/frontend  —  frontend  (23 libs)
+    @eslint/eslintrc	^3
+    @tailwindcss/postcss	^4
+    @types/leaflet	^1.9.21
+    @types/node	^20
+    @types/react	^19
+    @types/react-dom	^19
+    class-variance-authority	^0.7.1
+    clsx	^2.1.1
+    eslint	^9
+    eslint-config-next	15.3.4
+    leaflet	^1.9.4
+    lucide-react	^0.525.0
+    next	15.3.4
+    react	^19.0.0
+    react-dom	^19.0.0
+    react-dropzone	^14.3.8
+    react-leaflet	^5.0.0
+    react-markdown	^10.1.0
+    remark-gfm	^4.0.1
+    tailwind-merge	^3.3.1
+    tailwindcss	^4
+    tw-animate-css	^1.3.4
+    typescript	^5
+
+### ./aftc-ndge/OpenSearch/kamiwaza-extensions-kaizen-main/apps/aftc-analytics/backend/.venv/lib/python3.12/site-packages/kamiwaza_extensions/templates/app/frontend  —  {{name}}-frontend  (10 libs)
+    @kamiwaza-ai/extensions-lib	{{ts_runtime_lib_version}}
+    @types/node	^20.0.0
+    @types/react	^18.0.0
+    autoprefixer	^10.4.27
+    next	^14.0.0
+    postcss	^8.5.8
+    react	^18.0.0
+    react-dom	^18.0.0
+    tailwindcss	^3.4.19
+    typescript	^5.0.0
+
+### ./aftc-ndge/OpenSearch/kamiwaza-extensions-kaizen-main/apps/aftc-analytics/frontend  —  aftc-analytics-frontend  (17 libs)
+    @tanstack/react-query	^5.59.0
+    @types/node	^20
+    @types/react	^18
+    @types/react-dom	^18
+    @types/react-plotly.js	^2.6.3
+    autoprefixer	^10.4.20
+    clsx	^2.1.1
+    next	15.0.3
+    plotly.js-cartesian-dist-min	^2.35.2
+    postcss	^8.4.49
+    react	19.0.0-rc-66855b96-20241106
+    react-dom	19.0.0-rc-66855b96-20241106
+    react-markdown	^9.0.1
+    react-plotly.js	^2.6.0
+    remark-gfm	^4.0.0
+    tailwindcss	^3.4.14
+    typescript	^5
+
+### ./aftc-ndge/OpenSearch/kamiwaza-extensions-kaizen-main/apps/kaizenv3/frontend  —  frontend  (37 libs)
+    @eslint/eslintrc	^3
+    @kamiwaza/auth	file:kamiwaza-auth-0.2.0.tgz
+    @playwright/test	^1.51.1
+    @tailwindcss/postcss	^4
+    @tanstack/react-query	^5.90.6
+    @testing-library/jest-dom	^6.4.2
+    @testing-library/react	^16.0.1
+    @types/cytoscape	^3.31.0
+    @types/cytoscape-fcose	^2.2.5
+    @types/node	^20
+    @types/react	^19
+    @types/react-dom	^19
+    @vitejs/plugin-react	^4.3.4
+    class-variance-authority	^0.7.1
+    clsx	^2.1.1
+    cytoscape	^3.33.2
+    cytoscape-fcose	^2.2.0
+    date-fns	^4.1.0
+    eslint	^9
+    eslint-config-next	15.5.15
+    exceljs	^4.4.0
+    jsdom	^25.0.1
+    lucide-react	^0.552.0
+    next	15.5.15
+    next-themes	^0.4.6
+    react	19.1.5
+    react-dom	19.1.5
+    react-markdown	^10.1.0
+    react-pdf	^10.2.0
+    react-textarea-autosize	^8.5.9
+    remark-gfm	^4.0.1
+    sonner	^2.0.7
+    tailwind-merge	^3.3.1
+    tailwindcss	^4
+    tw-animate-css	^1.4.0
+    typescript	^5
+    vitest	^1.6.0
+
+### ./aftc-ndge/OpenSearch/kamiwaza-extensions-kaizen-main/shared/typescript/kamiwaza-auth  —  @kamiwaza/auth  (10 libs)
+    @types/node	^20.0.0
+    @types/react	^18.0.0
+    @types/react-dom	^18.0.0
+    @types/uuid	^9.0.0
+    next	>=14.0.0
+    react	>=18.0.0
+    react-dom	>=18.0.0
+    tsup	^8.0.0
+    typescript	^5.0.0
+    uuid	^9.0.0
+
+### ./aftc-ndge/OpenSearch/kamiwaza-extensions-kaizen-main/shared/typescript/kamiwaza-client  —  @kamiwaza/client  (5 libs)
+    @types/node	^20.0.0
+    tsup	^8.0.0
+    typescript	^5.0.0
+    vitest	^1.0.0
+    zod	^3.23.0
+
+### ./assessment-path/frontend  —  frontend  (24 libs)
+    @eslint/eslintrc	^3
+    @hookform/resolvers	^5.0.1
+    @tailwindcss/postcss	^4
+    @tanstack/react-query	^5.72.2
+    @types/node	^20
+    @types/react	^19
+    @types/react-dom	^19
+    axios	^1.8.4
+    chart.js	^4.4.8
+    class-variance-authority	^0.7.1
+    clsx	^2.1.1
+    eslint	^9
+    eslint-config-next	15.3.0
+    lucide-react	^0.487.0
+    next	15.3.0
+    react	^19.0.0
+    react-chartjs-2	^5.3.0
+    react-dom	^19.0.0
+    react-hook-form	^7.55.0
+    tailwind-merge	^3.2.0
+    tailwindcss	^4
+    tw-animate-css	^1.2.5
+    typescript	^5
+    zod	^3.24.2
+
+### ./fdo-ddl-validator/apps/fdo-ddl-validator/frontend  —  frontend  (20 libs)
+    @eslint/eslintrc	^3
+    @kamiwaza/auth	file:kamiwaza-auth-0.2.0.tgz
+    @tailwindcss/postcss	^4
+    @types/node	^20
+    @types/react	^19
+    @types/react-dom	^19
+    class-variance-authority	^0.7.1
+    clsx	^2.1.1
+    eslint	^9
+    eslint-config-next	15.3.4
+    lucide-react	^0.525.0
+    next	15.3.4
+    react	^19.0.0
+    react-dom	^19.0.0
+    react-markdown	^10.1.0
+    remark-gfm	^4.0.1
+    tailwind-merge	^3.3.1
+    tailwindcss	^4
+    tw-animate-css	^1.3.4
+    typescript	^5
+
+### ./fdo-ddl-validator  —  (unnamed)  (1 libs)
+    @playwright/test	^1.59.1
+
+### ./fdo-ddl-validator/shared/typescript/kamiwaza-auth  —  @kamiwaza/auth  (11 libs)
+    @types/node	^20.0.0
+    @types/react	^18.0.0
+    @types/react-dom	^18.0.0
+    @types/uuid	^9.0.0
+    next	>=14.0.0
+    next	^16.1.7
+    react	>=18.0.0
+    react-dom	>=18.0.0
+    tsup	^8.0.0
+    typescript	^5.0.0
+    uuid	^9.0.0
+
+### ./fdo-ddl-validator/shared/typescript/kamiwaza-client  —  @kamiwaza/client  (5 libs)
+    @types/node	^20.0.0
+    tsup	^8.0.0
+    typescript	^5.0.0
+    vitest	^1.0.0
+    zod	^3.23.0
+
+### ./genai-asia-platform/apps/admin-console  —  @platform/admin-console  (25 libs)
+    @platform/auth-utils	workspace:*
+    @platform/types	workspace:*
+    @tanstack/react-query	^5.60.0
+    @testing-library/jest-dom	^6.6.0
+    @testing-library/react	^16.0.0
+    @types/react	^18.3.0
+    @types/react-dom	^18.3.0
+    @vitejs/plugin-react	^4.3.0
+    @vitest/coverage-v8	^2.1.0
+    @vitest/ui	^2.1.0
+    autoprefixer	^10.4.20
+    eslint	^9.12.0
+    eslint-plugin-react-hooks	^5.0.0
+    eslint-plugin-react-refresh	^0.4.12
+    jsdom	^25.0.1
+    keycloak-js	^26.0.0
+    postcss	^8.4.47
+    react	^18.3.1
+    react-dom	^18.3.1
+    react-router-dom	^6.28.0
+    tailwindcss	^3.4.14
+    typescript	~5.6.0
+    vite	^5.4.0
+    vitest	^2.1.0
+    zustand	^5.0.0
+
+### ./genai-asia-platform/apps/developer-portal  —  @platform/developer-portal  (25 libs)
+    @platform/auth-utils	workspace:*
+    @platform/types	workspace:*
+    @tanstack/react-query	^5.60.0
+    @testing-library/jest-dom	^6.6.0
+    @testing-library/react	^16.0.0
+    @types/react	^18.3.0
+    @types/react-dom	^18.3.0
+    @vitejs/plugin-react	^4.3.0
+    @vitest/coverage-v8	^2.1.0
+    @vitest/ui	^2.1.0
+    autoprefixer	^10.4.20
+    eslint	^9.12.0
+    eslint-plugin-react-hooks	^5.0.0
+    eslint-plugin-react-refresh	^0.4.12
+    jsdom	^25.0.1
+    keycloak-js	^26.0.0
+    postcss	^8.4.47
+    react	^18.3.1
+    react-dom	^18.3.1
+    react-router-dom	^6.28.0
+    tailwindcss	^3.4.14
+    typescript	~5.6.0
+    vite	^5.4.0
+    vitest	^2.1.0
+    zustand	^5.0.0
+
+### ./genai-asia-platform/apps/document-viewer  —  @platform/document-viewer  (26 libs)
+    @platform/auth-utils	workspace:*
+    @platform/types	workspace:*
+    @tanstack/react-query	^5.60.0
+    @testing-library/jest-dom	^6.6.0
+    @testing-library/react	^16.0.0
+    @types/react	^18.3.0
+    @types/react-dom	^18.3.0
+    @vitejs/plugin-react	^4.3.0
+    @vitest/coverage-v8	^2.1.0
+    @vitest/ui	^2.1.0
+    autoprefixer	^10.4.20
+    eslint	^9.12.0
+    eslint-plugin-react-hooks	^5.0.0
+    eslint-plugin-react-refresh	^0.4.12
+    jsdom	^25.0.1
+    keycloak-js	^26.0.0
+    postcss	^8.4.47
+    react	^18.3.1
+    react-dom	^18.3.1
+    react-pdf	^9.1.0
+    react-router-dom	^6.28.0
+    tailwindcss	^3.4.14
+    typescript	~5.6.0
+    vite	^5.4.0
+    vitest	^2.1.0
+    zustand	^5.0.0
+
+### ./genai-asia-platform/apps/entity-tracker  —  @platform/entity-tracker  (25 libs)
+    @platform/auth-utils	workspace:*
+    @platform/types	workspace:*
+    @tanstack/react-query	^5.60.0
+    @testing-library/jest-dom	^6.6.0
+    @testing-library/react	^16.0.0
+    @types/react	^18.3.0
+    @types/react-dom	^18.3.0
+    @vitejs/plugin-react	^4.3.0
+    @vitest/coverage-v8	^2.1.0
+    @vitest/ui	^2.1.0
+    autoprefixer	^10.4.20
+    eslint	^9.12.0
+    eslint-plugin-react-hooks	^5.0.0
+    eslint-plugin-react-refresh	^0.4.12
+    jsdom	^25.0.1
+    keycloak-js	^26.0.0
+    postcss	^8.4.47
+    react	^18.3.1
+    react-dom	^18.3.1
+    react-router-dom	^6.28.0
+    tailwindcss	^3.4.14
+    typescript	~5.6.0
+    vite	^5.4.0
+    vitest	^2.1.0
+    zustand	^5.0.0
+
+### ./genai-asia-platform/apps/imagery-workbench  —  @platform/imagery-workbench  (25 libs)
+    @platform/auth-utils	workspace:*
+    @platform/types	workspace:*
+    @tanstack/react-query	^5.60.0
+    @testing-library/jest-dom	^6.6.0
+    @testing-library/react	^16.0.0
+    @types/react	^18.3.0
+    @types/react-dom	^18.3.0
+    @vitejs/plugin-react	^4.3.0
+    @vitest/coverage-v8	^2.1.0
+    @vitest/ui	^2.1.0
+    autoprefixer	^10.4.20
+    eslint	^9.12.0
+    eslint-plugin-react-hooks	^5.0.0
+    eslint-plugin-react-refresh	^0.4.12
+    jsdom	^25.0.1
+    keycloak-js	^26.0.0
+    postcss	^8.4.47
+    react	^18.3.1
+    react-dom	^18.3.1
+    react-router-dom	^6.28.0
+    tailwindcss	^3.4.14
+    typescript	~5.6.0
+    vite	^5.4.0
+    vitest	^2.1.0
+    zustand	^5.0.0
+
+### ./genai-asia-platform/apps/osint-monitor  —  @platform/osint-monitor  (25 libs)
+    @platform/auth-utils	workspace:*
+    @platform/types	workspace:*
+    @tanstack/react-query	^5.60.0
+    @testing-library/jest-dom	^6.6.0
+    @testing-library/react	^16.0.0
+    @types/react	^18.3.0
+    @types/react-dom	^18.3.0
+    @vitejs/plugin-react	^4.3.0
+    @vitest/coverage-v8	^2.1.0
+    @vitest/ui	^2.1.0
+    autoprefixer	^10.4.20
+    eslint	^9.12.0
+    eslint-plugin-react-hooks	^5.0.0
+    eslint-plugin-react-refresh	^0.4.12
+    jsdom	^25.0.1
+    keycloak-js	^26.0.0
+    postcss	^8.4.47
+    react	^18.3.1
+    react-dom	^18.3.1
+    react-router-dom	^6.28.0
+    tailwindcss	^3.4.14
+    typescript	~5.6.0
+    vite	^5.4.0
+    vitest	^2.1.0
+    zustand	^5.0.0
+
+### ./genai-asia-platform/apps/query-interface  —  @platform/query-interface  (25 libs)
+    @platform/auth-utils	workspace:*
+    @platform/types	workspace:*
+    @tanstack/react-query	^5.60.0
+    @testing-library/jest-dom	^6.6.0
+    @testing-library/react	^16.0.0
+    @types/react	^18.3.0
+    @types/react-dom	^18.3.0
+    @vitejs/plugin-react	^4.3.0
+    @vitest/coverage-v8	^2.1.0
+    @vitest/ui	^2.1.0
+    autoprefixer	^10.4.20
+    eslint	^9.12.0
+    eslint-plugin-react-hooks	^5.0.0
+    eslint-plugin-react-refresh	^0.4.12
+    jsdom	^25.0.1
+    keycloak-js	^26.0.0
+    postcss	^8.4.47
+    react	^18.3.1
+    react-dom	^18.3.1
+    react-router-dom	^6.28.0
+    tailwindcss	^3.4.14
+    typescript	~5.6.0
+    vite	^5.4.0
+    vitest	^2.1.0
+    zustand	^5.0.0
+
+### ./genai-asia-platform/apps/report-studio  —  @platform/report-studio  (25 libs)
+    @platform/auth-utils	workspace:*
+    @platform/types	workspace:*
+    @tanstack/react-query	^5.60.0
+    @testing-library/jest-dom	^6.6.0
+    @testing-library/react	^16.0.0
+    @types/react	^18.3.0
+    @types/react-dom	^18.3.0
+    @vitejs/plugin-react	^4.3.0
+    @vitest/coverage-v8	^2.1.0
+    @vitest/ui	^2.1.0
+    autoprefixer	^10.4.20
+    eslint	^9.12.0
+    eslint-plugin-react-hooks	^5.0.0
+    eslint-plugin-react-refresh	^0.4.12
+    jsdom	^25.0.1
+    keycloak-js	^26.0.0
+    postcss	^8.4.47
+    react	^18.3.1
+    react-dom	^18.3.1
+    react-router-dom	^6.28.0
+    tailwindcss	^3.4.14
+    typescript	~5.6.0
+    vite	^5.4.0
+    vitest	^2.1.0
+    zustand	^5.0.0
+
+### ./genai-asia-platform/apps/workspace-hub  —  @platform/workspace-hub  (25 libs)
+    @platform/auth-utils	workspace:*
+    @platform/types	workspace:*
+    @tanstack/react-query	^5.60.0
+    @testing-library/jest-dom	^6.6.0
+    @testing-library/react	^16.0.0
+    @types/react	^18.3.0
+    @types/react-dom	^18.3.0
+    @vitejs/plugin-react	^4.3.0
+    @vitest/coverage-v8	^2.1.0
+    @vitest/ui	^2.1.0
+    autoprefixer	^10.4.20
+    eslint	^9.12.0
+    eslint-plugin-react-hooks	^5.0.0
+    eslint-plugin-react-refresh	^0.4.12
+    jsdom	^25.0.1
+    keycloak-js	^26.0.0
+    postcss	^8.4.47
+    react	^18.3.1
+    react-dom	^18.3.1
+    react-router-dom	^6.28.0
+    tailwindcss	^3.4.14
+    typescript	~5.6.0
+    vite	^5.4.0
+    vitest	^2.1.0
+    zustand	^5.0.0
+
+### ./genai-asia-platform  —  genai-asia-platform  (7 libs)
+    @commitlint/cli	^19.0.0
+    @commitlint/config-conventional	^19.0.0
+    @types/node	^20.10.0
+    husky	^9.0.0
+    lint-staged	^15.0.0
+    prettier	^3.2.0
+    typescript	^5.3.0
+
+### ./genai-asia-platform/packages/auth-utils  —  @platform/auth-utils  (11 libs)
+    @platform/types	workspace:*
+    @types/node	^20.10.0
+    @types/react	^18.2.0
+    eslint	^8.56.0
+    jose	^5.2.0
+    keycloak-js	^24.0.0
+    react	>=18.0.0
+    react	^18.2.0
+    tsup	^8.0.0
+    typescript	^5.3.0
+    vitest	^2.0.0
+
+### ./genai-asia-platform/packages/types  —  @platform/types  (6 libs)
+    @types/node	^20.10.0
+    eslint	^8.56.0
+    tsup	^8.0.0
+    typescript	>=5.0.0
+    typescript	^5.3.0
+    vitest	^2.0.0
+
+### ./graphiti-explore/graphiti-overwatch/frontend  —  overwatch-frontend  (26 libs)
+    @eslint/js	^9.39.1
+    @radix-ui/react-slot	^1.2.4
+    @types/node	^24.10.1
+    @types/react	^19.2.5
+    @types/react-dom	^19.2.3
+    @vitejs/plugin-react	^5.1.1
+    autoprefixer	^10.4.22
+    axios	^1.13.2
+    class-variance-authority	^0.7.1
+    clsx	^2.1.1
+    eslint	^9.39.1
+    eslint-plugin-react-hooks	^7.0.1
+    eslint-plugin-react-refresh	^0.4.24
+    globals	^16.5.0
+    lucide-react	^0.556.0
+    postcss	^8.5.6
+    react	^19.2.0
+    react-dom	^19.2.0
+    tailwind-merge	^3.4.0
+    tailwindcss	^3.4.18
+    tailwindcss-animate	^1.0.7
+    typescript	~5.9.3
+    typescript-eslint	^8.46.4
+    vis-data	^8.0.3
+    vis-network	^10.0.2
+    vite	^7.2.4
+
+### ./graphiti-explore/graphiti-sales-demo/frontend  —  frontend  (36 libs)
+    @eslint/js	^9.39.1
+    @radix-ui/react-checkbox	^1.3.3
+    @radix-ui/react-dropdown-menu	^2.1.16
+    @radix-ui/react-label	^2.1.8
+    @radix-ui/react-select	^2.2.6
+    @radix-ui/react-slot	^1.2.4
+    @testing-library/jest-dom	^6.9.1
+    @testing-library/react	^16.3.0
+    @testing-library/user-event	^14.6.1
+    @types/node	^24.10.1
+    @types/react	^19.2.5
+    @types/react-dom	^19.2.3
+    @vitejs/plugin-react	^5.1.1
+    @vitest/coverage-v8	^4.0.15
+    autoprefixer	^10.4.22
+    axios	^1.13.2
+    class-variance-authority	^0.7.1
+    clsx	^2.1.1
+    eslint	^9.39.1
+    eslint-plugin-react-hooks	^7.0.1
+    eslint-plugin-react-refresh	^0.4.24
+    globals	^16.5.0
+    jsdom	^27.3.0
+    lucide-react	^0.556.0
+    postcss	^8.5.6
+    react	^19.2.0
+    react-dom	^19.2.0
+    tailwind-merge	^3.4.0
+    tailwindcss	^3.4.18
+    tailwindcss-animate	^1.0.7
+    typescript	~5.9.3
+    typescript-eslint	^8.46.4
+    vis-data	^8.0.3
+    vis-network	^10.0.2
+    vite	^7.2.4
+    vitest	^4.0.15
+
+### ./jfrog-sbom-and-vulnerabilites/jfrog-vuln-sbom-combined/frontend  —  jfrog-security-frontend  (10 libs)
+    @types/react	^18.2.43
+    @types/react-dom	^18.2.17
+    @vitejs/plugin-react	^4.2.1
+    autoprefixer	^10.4.16
+    axios	^1.6.0
+    postcss	^8.4.32
+    react	^18.2.0
+    react-dom	^18.2.0
+    tailwindcss	^3.3.6
+    vite	^5.0.8
+
+### ./kamiwaza-docs/docs  —  kamiwaza-docs  (25 libs)
+    @docusaurus/core	^3.9.2
+    @docusaurus/module-type-aliases	^3.9.2
+    @docusaurus/plugin-content-blog	^3.9.2
+    @docusaurus/preset-classic	^3.9.2
+    @docusaurus/theme-classic	^3.9.2
+    @docusaurus/theme-common	^3.9.2
+    @docusaurus/theme-mermaid	^3.9.2
+    @docusaurus/tsconfig	^3.9.2
+    @docusaurus/types	^3.9.2
+    @easyops-cn/docusaurus-search-local	^0.51.1
+    @mdx-js/react	^3.0.0
+    @tailwindcss/aspect-ratio	^0.4.2
+    autoprefixer	^10.4.20
+    clsx	^2.1.1
+    cross-env	^10.0.0
+    gh-pages	^6.2.0
+    mdast-util-to-string	^4.0.0
+    postcss	^8.4.49
+    prism-react-renderer	^2.3.0
+    react	^18.0.0
+    react-dom	^18.0.0
+    swc-loader	^0.2.6
+    tailwindcss	^3.4.17
+    typescript	^5.2.0
+    unist-util-visit	^5.0.0
+
+### ./kamiwaza-docs  —  kamiwaza-docs  (24 libs)
+    @docusaurus/core	^3.9.2
+    @docusaurus/module-type-aliases	^3.9.2
+    @docusaurus/plugin-content-blog	^3.9.2
+    @docusaurus/preset-classic	^3.9.2
+    @docusaurus/theme-classic	^3.9.2
+    @docusaurus/theme-mermaid	^3.9.2
+    @docusaurus/tsconfig	^3.9.2
+    @docusaurus/types	^3.9.2
+    @mdx-js/react	^3.0.0
+    @types/fs-extra	^11.0.0
+    @types/js-yaml	^4.0.5
+    @types/puppeteer	^7.0.4
+    clsx	^2.0.0
+    fs-extra	^11.0.0
+    gh-pages	^6.2.0
+    js-yaml	^4.1.0
+    pdf-lib	^1.17.1
+    prism-react-renderer	^2.3.0
+    puppeteer	^23.0.0
+    react	^18.0.0
+    react-dom	^18.0.0
+    ts-node	^10.9.0
+    typescript	^5.2.0
+    yarn	^1.22.22
+
+### ./kamiwaza-extensions-connector-builder/shared/typescript/kamiwaza-auth  —  @kamiwaza/auth  (11 libs)
+    @types/node	^20.0.0
+    @types/react	^18.0.0
+    @types/react-dom	^18.0.0
+    @types/uuid	^9.0.0
+    next	>=14.0.0
+    next	^16.1.7
+    react	>=18.0.0
+    react-dom	>=18.0.0
+    tsup	^8.0.0
+    typescript	^5.0.0
+    uuid	^9.0.0
+
+### ./kamiwaza-extensions-connector-builder/shared/typescript/kamiwaza-client  —  @kamiwaza/client  (5 libs)
+    @types/node	^20.0.0
+    tsup	^8.0.0
+    typescript	^5.0.0
+    vitest	^1.0.0
+    zod	^3.23.0
+
+### ./kamiwaza-extensions-geo-tools/apps/ai-chatbot  —  ai-chatbot  (97 libs)
+    @ai-sdk/openai-compatible	^0.2.14
+    @ai-sdk/react	^1.2.11
+    @ai-sdk/xai	^1.2.15
+    @biomejs/biome	1.9.4
+    @codemirror/lang-javascript	^6.2.2
+    @codemirror/lang-python	^6.1.6
+    @codemirror/state	^6.5.0
+    @codemirror/theme-one-dark	^6.1.2
+    @codemirror/view	^6.35.3
+    @opentelemetry/api	^1.9.0
+    @opentelemetry/api-logs	~0.53.0
+    @opentelemetry/instrumentation	~0.53.0
+    @opentelemetry/sdk-logs	~0.53.0
+    @playwright/test	^1.51.1
+    @radix-ui/react-alert-dialog	^1.1.2
+    @radix-ui/react-dialog	^1.1.2
+    @radix-ui/react-dropdown-menu	^2.1.2
+    @radix-ui/react-icons	^1.3.0
+    @radix-ui/react-label	^2.1.0
+    @radix-ui/react-select	^2.1.2
+    @radix-ui/react-separator	^1.1.0
+    @radix-ui/react-slot	^1.1.0
+    @radix-ui/react-tooltip	^1.1.3
+    @radix-ui/react-visually-hidden	^1.1.0
+    @tailwindcss/typography	^0.5.16
+    @testing-library/jest-dom	^6.9.1
+    @testing-library/react	^16.3.0
+    @testing-library/user-event	^14.6.1
+    @types/d3-scale	^4.0.9
+    @types/node	^22.15.21
+    @types/papaparse	^5.3.16
+    @types/pdf-parse	^1.1.5
+    @types/react	^18.3.22
+    @types/react-dom	^18.3.7
+    @vercel/analytics	^1.3.1
+    @vercel/blob	^0.24.1
+    @vercel/functions	^2.0.0
+    @vercel/otel	^1.12.0
+    @vercel/postgres	^0.10.0
+    @vitejs/plugin-react	^5.0.4
+    ai	4.3.19
+    bcrypt-ts	^5.0.2
+    class-variance-authority	^0.7.0
+    classnames	^2.5.1
+    clsx	^2.1.1
+    codemirror	^6.0.1
+    date-fns	^4.1.0
+    diff-match-patch	^1.0.5
+    dotenv	^16.4.5
+    drizzle-kit	^0.25.0
+    drizzle-orm	^0.34.0
+    eslint	^9.27.0
+    eslint-config-next	15.1.8
+    eslint-config-prettier	^9.1.0
+    eslint-import-resolver-typescript	^3.10.1
+    eslint-plugin-tailwindcss	^3.18.0
+    fast-deep-equal	^3.1.3
+    framer-motion	^11.3.19
+    geist	^1.3.1
+    happy-dom	^20.0.0
+    jsdom	^27.0.0
+    lucide-react	^0.446.0
+    nanoid	^5.0.8
+    next	15.3.0-canary.31
+    next-themes	^0.3.0
+    orderedmap	^2.1.1
+    papaparse	^5.5.2
+    postcss	^8.5.3
+    postgres	^3.4.4
+    prosemirror-example-setup	^1.2.3
+    prosemirror-inputrules	^1.4.0
+    prosemirror-markdown	^1.13.1
+    prosemirror-model	^1.23.0
+    prosemirror-schema-basic	^1.2.3
+    prosemirror-schema-list	^1.4.1
+    prosemirror-state	^1.4.3
+    prosemirror-view	^1.34.3
+    react	18.3.1
+    react-data-grid	7.0.0-beta.47
+    react-dom	18.3.1
+    react-markdown	^9.0.1
+    react-resizable-panels	^2.1.7
+    redis	^5.0.0
+    remark-gfm	^4.0.0
+    resumable-stream	^2.0.0
+    server-only	^0.0.1
+    sonner	^1.5.0
+    swr	^2.2.5
+    tailwind-merge	^2.5.2
+    tailwindcss	^3.4.17
+    tailwindcss-animate	^1.0.7
+    tsx	^4.19.4
+    typescript	^5.8.3
+    undici	^7.10.0
+    usehooks-ts	^3.1.0
+    vitest	^3.2.4
+    zod	^3.23.8
+
+### ./kamiwaza-extensions-geo-tools/apps/app_garden_template/frontend  —  frontend  (19 libs)
+    @eslint/eslintrc	^3
+    @tailwindcss/postcss	^4
+    @types/node	^20
+    @types/react	^19
+    @types/react-dom	^19
+    class-variance-authority	^0.7.1
+    clsx	^2.1.1
+    eslint	^9
+    eslint-config-next	15.3.4
+    lucide-react	^0.525.0
+    next	15.3.4
+    react	^19.0.0
+    react-dom	^19.0.0
+    react-markdown	^10.1.0
+    remark-gfm	^4.0.1
+    tailwind-merge	^3.3.1
+    tailwindcss	^4
+    tw-animate-css	^1.3.4
+    typescript	^5
+
+### ./kamiwaza-extensions-geo-tools/apps/kaizenv3/frontend  —  frontend  (30 libs)
+    @eslint/eslintrc	^3
+    @tailwindcss/postcss	^4
+    @tanstack/react-query	^5.90.6
+    @testing-library/jest-dom	^6.4.2
+    @testing-library/react	^16.0.1
+    @types/node	^20
+    @types/react	^19
+    @types/react-dom	^19
+    @vitejs/plugin-react	^4.3.4
+    class-variance-authority	^0.7.1
+    clsx	^2.1.1
+    date-fns	^4.1.0
+    eslint	^9
+    eslint-config-next	15.5.6
+    jsdom	^25.0.1
+    lucide-react	^0.552.0
+    next	15.5.6
+    react	19.1.0
+    react-dom	19.1.0
+    react-markdown	^10.1.0
+    react-pdf	^10.2.0
+    react-textarea-autosize	^8.5.9
+    remark-gfm	^4.0.1
+    sonner	^2.0.7
+    tailwind-merge	^3.3.1
+    tailwindcss	^4
+    tw-animate-css	^1.4.0
+    typescript	^5
+    vitest	^1.6.0
+    xlsx	^0.18.5
+
+### ./kamiwaza-extensions-geo-tools/shared/typescript/kamiwaza-auth  —  @kamiwaza/auth  (10 libs)
+    @types/node	^20.0.0
+    @types/react	^18.0.0
+    @types/react-dom	^18.0.0
+    @types/uuid	^9.0.0
+    next	>=14.0.0
+    react	>=18.0.0
+    react-dom	>=18.0.0
+    tsup	^8.0.0
+    typescript	^5.0.0
+    uuid	^9.0.0
+
+### ./kamiwaza-extensions-geo-tools/shared/typescript/kamiwaza-client  —  @kamiwaza/client  (5 libs)
+    @types/node	^20.0.0
+    tsup	^8.0.0
+    typescript	^5.0.0
+    vitest	^1.0.0
+    zod	^3.23.0
+
+### ./kamiwaza-extensions-geo-tools/tools/tool-logistics-analysis  —  @logistics/mcp-server  (5 libs)
+    @modelcontextprotocol/sdk	^1.0.4
+    @types/node	^22.10.5
+    @types/papaparse	^5.3.15
+    papaparse	^5.4.1
+    typescript	^5.7.3
+
+### ./kamiwaza-extensions-kaizen/apps/kaizenv3/frontend  —  frontend  (38 libs)
+    @eslint/eslintrc	^3
+    @kamiwaza/auth	file:kamiwaza-auth-0.2.0.tgz
+    @playwright/test	^1.51.1
+    @tailwindcss/postcss	^4
+    @tanstack/react-query	^5.90.6
+    @testing-library/jest-dom	^6.4.2
+    @testing-library/react	^16.0.1
+    @types/cytoscape	^3.31.0
+    @types/cytoscape-fcose	^2.2.5
+    @types/node	^20
+    @types/react	^19
+    @types/react-dom	^19
+    @vitejs/plugin-react	^4.3.4
+    class-variance-authority	^0.7.1
+    clsx	^2.1.1
+    cytoscape	^3.33.2
+    cytoscape-fcose	^2.2.0
+    date-fns	^4.1.0
+    eslint	^9
+    eslint-config-next	15.5.15
+    exceljs	^4.4.0
+    geist	^1.3.1
+    jsdom	^25.0.1
+    lucide-react	^0.552.0
+    next	15.5.15
+    next-themes	^0.4.6
+    react	19.1.5
+    react-dom	19.1.5
+    react-markdown	^10.1.0
+    react-pdf	^10.2.0
+    react-textarea-autosize	^8.5.9
+    remark-gfm	^4.0.1
+    sonner	^2.0.7
+    tailwind-merge	^3.3.1
+    tailwindcss	^4
+    tw-animate-css	^1.4.0
+    typescript	^5
+    vitest	^1.6.0
+
+### ./kamiwaza-extensions-kaizen/shared/typescript/kamiwaza-auth  —  @kamiwaza/auth  (10 libs)
+    @types/node	^20.0.0
+    @types/react	^18.0.0
+    @types/react-dom	^18.0.0
+    @types/uuid	^9.0.0
+    next	>=14.0.0
+    react	>=18.0.0
+    react-dom	>=18.0.0
+    tsup	^8.0.0
+    typescript	^5.0.0
+    uuid	^9.0.0
+
+### ./kamiwaza-extensions-kaizen/shared/typescript/kamiwaza-client  —  @kamiwaza/client  (5 libs)
+    @types/node	^20.0.0
+    tsup	^8.0.0
+    typescript	^5.0.0
+    vitest	^1.0.0
+    zod	^3.23.0
+
+### ./kamiwaza-extensions/apps/ai-chatbot  —  ai-chatbot  (97 libs)
+    @ai-sdk/openai-compatible	^0.2.14
+    @ai-sdk/react	^1.2.11
+    @ai-sdk/xai	^1.2.15
+    @biomejs/biome	1.9.4
+    @codemirror/lang-javascript	^6.2.2
+    @codemirror/lang-python	^6.1.6
+    @codemirror/state	^6.5.0
+    @codemirror/theme-one-dark	^6.1.2
+    @codemirror/view	^6.35.3
+    @opentelemetry/api	^1.9.0
+    @opentelemetry/api-logs	~0.53.0
+    @opentelemetry/instrumentation	~0.53.0
+    @opentelemetry/sdk-logs	~0.53.0
+    @playwright/test	^1.51.1
+    @radix-ui/react-alert-dialog	^1.1.2
+    @radix-ui/react-dialog	^1.1.2
+    @radix-ui/react-dropdown-menu	^2.1.2
+    @radix-ui/react-icons	^1.3.0
+    @radix-ui/react-label	^2.1.0
+    @radix-ui/react-select	^2.1.2
+    @radix-ui/react-separator	^1.1.0
+    @radix-ui/react-slot	^1.1.0
+    @radix-ui/react-tooltip	^1.1.3
+    @radix-ui/react-visually-hidden	^1.1.0
+    @tailwindcss/typography	^0.5.16
+    @testing-library/jest-dom	^6.9.1
+    @testing-library/react	^16.3.0
+    @testing-library/user-event	^14.6.1
+    @types/d3-scale	^4.0.9
+    @types/node	^22.15.21
+    @types/papaparse	^5.3.16
+    @types/pdf-parse	^1.1.5
+    @types/react	^18.3.22
+    @types/react-dom	^18.3.7
+    @vercel/analytics	^1.3.1
+    @vercel/blob	^0.24.1
+    @vercel/functions	^2.0.0
+    @vercel/otel	^1.12.0
+    @vercel/postgres	^0.10.0
+    @vitejs/plugin-react	^5.0.4
+    ai	4.3.19
+    bcrypt-ts	^5.0.2
+    class-variance-authority	^0.7.0
+    classnames	^2.5.1
+    clsx	^2.1.1
+    codemirror	^6.0.1
+    date-fns	^4.1.0
+    diff-match-patch	^1.0.5
+    dotenv	^16.4.5
+    drizzle-kit	^0.25.0
+    drizzle-orm	^0.34.0
+    eslint	^9.27.0
+    eslint-config-next	15.1.8
+    eslint-config-prettier	^9.1.0
+    eslint-import-resolver-typescript	^3.10.1
+    eslint-plugin-tailwindcss	^3.18.0
+    fast-deep-equal	^3.1.3
+    framer-motion	^11.3.19
+    geist	^1.3.1
+    happy-dom	^20.0.0
+    jsdom	^27.0.0
+    lucide-react	^0.446.0
+    nanoid	^5.0.8
+    next	15.3.0-canary.31
+    next-themes	^0.3.0
+    orderedmap	^2.1.1
+    papaparse	^5.5.2
+    postcss	^8.5.3
+    postgres	^3.4.4
+    prosemirror-example-setup	^1.2.3
+    prosemirror-inputrules	^1.4.0
+    prosemirror-markdown	^1.13.1
+    prosemirror-model	^1.23.0
+    prosemirror-schema-basic	^1.2.3
+    prosemirror-schema-list	^1.4.1
+    prosemirror-state	^1.4.3
+    prosemirror-view	^1.34.3
+    react	18.3.1
+    react-data-grid	7.0.0-beta.47
+    react-dom	18.3.1
+    react-markdown	^9.0.1
+    react-resizable-panels	^2.1.7
+    redis	^5.0.0
+    remark-gfm	^4.0.0
+    resumable-stream	^2.0.0
+    server-only	^0.0.1
+    sonner	^1.5.0
+    swr	^2.2.5
+    tailwind-merge	^2.5.2
+    tailwindcss	^3.4.17
+    tailwindcss-animate	^1.0.7
+    tsx	^4.19.4
+    typescript	^5.8.3
+    undici	^7.10.0
+    usehooks-ts	^3.1.0
+    vitest	^3.2.4
+    zod	^3.23.8
+
+### ./kamiwaza-extensions/apps/app_garden_template/frontend  —  frontend  (19 libs)
+    @eslint/eslintrc	^3
+    @tailwindcss/postcss	^4
+    @types/node	^20
+    @types/react	^19
+    @types/react-dom	^19
+    class-variance-authority	^0.7.1
+    clsx	^2.1.1
+    eslint	^9
+    eslint-config-next	15.3.4
+    lucide-react	^0.525.0
+    next	15.3.4
+    react	^19.0.0
+    react-dom	^19.0.0
+    react-markdown	^10.1.0
+    remark-gfm	^4.0.1
+    tailwind-merge	^3.3.1
+    tailwindcss	^4
+    tw-animate-css	^1.3.4
+    typescript	^5
+
+### ./kamiwaza-extensions/apps/kaizenv3/frontend  —  frontend  (25 libs)
+    @eslint/eslintrc	^3
+    @tailwindcss/postcss	^4
+    @tanstack/react-query	^5.90.6
+    @types/node	^20
+    @types/react	^19
+    @types/react-dom	^19
+    class-variance-authority	^0.7.1
+    clsx	^2.1.1
+    date-fns	^4.1.0
+    eslint	^9
+    eslint-config-next	15.5.6
+    lucide-react	^0.552.0
+    next	15.5.6
+    react	19.1.0
+    react-dom	19.1.0
+    react-markdown	^10.1.0
+    react-pdf	^10.2.0
+    react-textarea-autosize	^8.5.9
+    remark-gfm	^4.0.1
+    sonner	^2.0.7
+    tailwind-merge	^3.3.1
+    tailwindcss	^4
+    tw-animate-css	^1.4.0
+    typescript	^5
+    xlsx	^0.18.5
+
+### ./kamiwaza/frontend  —  frontend  (50 libs)
+    @babel/core	^7.26.0
+    @babel/plugin-proposal-private-property-in-object	^7.21.11
+    @babel/preset-env	^7.26.0
+    @babel/preset-react	^7.26.3
+    @emotion/react	^11.14.0
+    @emotion/styled	^11.14.0
+    @eslint/js	^9.32.0
+    @mui/icons-material	^6.2.0
+    @mui/material	^6.2.0
+    @popperjs/core	^2.11.8
+    @testing-library/jest-dom	^6.6.3
+    @testing-library/react	^16.3.0
+    @testing-library/user-event	^14.6.1
+    axios	^1.7.9
+    babel-loader	^9.2.1
+    bootstrap	^5.3.3
+    copy-webpack-plugin	^12.0.2
+    css-loader	^7.1.2
+    date-fns	^4.1.0
+    dompurify	^3.3.2
+    eslint	^8.57.1
+    eslint-plugin-react	^7.37.5
+    globals	^16.3.0
+    html-webpack-plugin	^5.6.3
+    identity-obj-proxy	^3.0.0
+    jest	^29.7.0
+    jest-environment-jsdom	^29.7.0
+    jest-transform-stub	^2.0.0
+    js-cookie	^3.0.5
+    js-yaml	^4.1.0
+    mui-styles	^2.0.6
+    prettier	^3.6.2
+    react	^18.0.0
+    react-bootstrap	^2.10.6
+    react-dom	^18.0.0
+    react-icons	^5.4.0
+    react-joyride	^2.9.3
+    react-markdown	^9.0.1
+    react-modal	^3.16.1
+    react-router	^6.24.1
+    react-router-dom	^6.24.1
+    react-scripts	^5.0.1
+    sass	^1.83.0
+    sass-loader	^16.0.4
+    serve	^14.2.4
+    style-loader	^4.0.0
+    typescript	^4.9.5
+    webpack	^5.97.1
+    webpack-cli	^5.1.4
+    webpack-dev-server	^5.2.0
+
+### ./kamiwaza/llamacpp/llama.cpp/examples/gguf-hash/deps/sha256  —  sha256  (1 libs)
+    jb55/rotate-bits.h	0.1.1
+
+### ./kamiwaza/llamacpp/llama.cpp/tools/server/webui  —  webui  (66 libs)
+    @chromatic-com/storybook	^5.0.0
+    @eslint/compat	^1.2.5
+    @eslint/js	^9.18.0
+    @internationalized/date	^3.10.1
+    @lucide/svelte	^0.515.0
+    @playwright/test	^1.49.1
+    @storybook/addon-a11y	^10.2.4
+    @storybook/addon-docs	^10.2.4
+    @storybook/addon-svelte-csf	^5.0.10
+    @storybook/addon-vitest	^10.2.4
+    @storybook/sveltekit	^10.2.4
+    @sveltejs/adapter-static	^3.0.10
+    @sveltejs/kit	^2.48.4
+    @sveltejs/vite-plugin-svelte	^6.2.1
+    @tailwindcss/forms	^0.5.9
+    @tailwindcss/typography	^0.5.15
+    @tailwindcss/vite	^4.0.0
+    @types/node	^24
+    @vitest/browser	^3.2.3
+    @vitest/coverage-v8	^3.2.3
+    bits-ui	^2.14.4
+    clsx	^2.1.1
+    dexie	^4.0.11
+    eslint	^9.18.0
+    eslint-config-prettier	^10.0.1
+    eslint-plugin-storybook	^10.2.4
+    eslint-plugin-svelte	^3.0.0
+    fflate	^0.8.2
+    globals	^16.0.0
+    highlight.js	^11.11.1
+    http-server	^14.1.1
+    mdast	^3.0.0
+    mdsvex	^0.12.3
+    mode-watcher	^1.1.0
+    pdfjs-dist	^5.4.54
+    playwright	^1.56.1
+    prettier	^3.4.2
+    prettier-plugin-svelte	^3.3.3
+    prettier-plugin-tailwindcss	^0.6.11
+    rehype-highlight	^7.0.2
+    rehype-katex	^7.0.1
+    rehype-stringify	^10.0.1
+    remark	^15.0.1
+    remark-breaks	^4.0.0
+    remark-gfm	^4.0.1
+    remark-html	^16.0.1
+    remark-math	^6.0.0
+    remark-rehype	^11.1.2
+    sass	^1.93.3
+    storybook	^10.2.4
+    svelte	^5.38.2
+    svelte-check	^4.0.0
+    svelte-sonner	^1.0.5
+    tailwind-merge	^3.3.1
+    tailwind-variants	^3.2.2
+    tailwindcss	^4.0.0
+    tw-animate-css	^1.3.5
+    typescript	^5.0.0
+    typescript-eslint	^8.20.0
+    unified	^11.0.5
+    unist-util-visit	^5.0.0
+    uuid	^13.0.0
+    vite	^7.2.2
+    vite-plugin-devtools-json	^0.2.0
+    vitest	^3.2.3
+    vitest-browser-svelte	^0.1.0
+
+### ./kz-architecture-viewer  —  kamiwaza-architecture  (10 libs)
+    @types/react	^18.3.12
+    @types/react-dom	^18.3.1
+    @vitejs/plugin-react	^4.3.4
+    @xyflow/react	^12.4.0
+    chokidar	^5.0.0
+    d3	^7.9.0
+    elkjs	^0.11.1
+    react	^18.3.1
+    react-dom	^18.3.1
+    vite	^6.0.0
+
+### ./kz-coder/frontend  —  kz-coder-frontend  (11 libs)
+    @kamiwaza-ai/extensions-lib	^0.2.0
+    @types/node	^20.0.0
+    @types/react	^18.0.0
+    autoprefixer	^10.4.27
+    http-proxy	^1.18.1
+    next	^14.0.0
+    postcss	^8.5.8
+    react	^18.0.0
+    react-dom	^18.0.0
+    tailwindcss	^3.4.19
+    typescript	^5.0.0
+
+### ./kz-drawio/frontend  —  kz-drawio-frontend  (10 libs)
+    @kamiwaza-ai/extensions-lib	^0.2.0
+    @types/node	^20.0.0
+    @types/react	^18.0.0
+    autoprefixer	^10.4.27
+    next	^14.0.0
+    postcss	^8.5.8
+    react	^18.0.0
+    react-dom	^18.0.0
+    tailwindcss	^3.4.19
+    typescript	^5.0.0
+
+### ./kz-node-red/apps/node-red  —  kz-node-red  (2 libs)
+    @inductiv/node-red-openai-api	*
+    @supcon-international/node-red-dev-copilot	*
+
+### ./kz-node-red/shared/typescript/kamiwaza-auth  —  @kamiwaza/auth  (10 libs)
+    @types/node	^20.0.0
+    @types/react	^18.0.0
+    @types/react-dom	^18.0.0
+    @types/uuid	^9.0.0
+    next	>=14.0.0
+    react	>=18.0.0
+    react-dom	>=18.0.0
+    tsup	^8.0.0
+    typescript	^5.0.0
+    uuid	^9.0.0
+
+### ./kz-node-red/shared/typescript/kamiwaza-client  —  @kamiwaza/client  (5 libs)
+    @types/node	^20.0.0
+    tsup	^8.0.0
+    typescript	^5.0.0
+    vitest	^1.0.0
+    zod	^3.23.0
+
+### ./kz-s3demo/frontend  —  kz-s3demo-frontend  (10 libs)
+    @kamiwaza-ai/extensions-lib	^0.2.0
+    @types/node	^20.0.0
+    @types/react	^18.0.0
+    autoprefixer	^10.4.27
+    next	^14.0.0
+    postcss	^8.5.8
+    react	^18.0.0
+    react-dom	^18.0.0
+    tailwindcss	^3.4.19
+    typescript	^5.0.0
+
+### ./kz-spire/Reference/hello-world/frontend  —  hello-world-frontend  (10 libs)
+    @kamiwaza-ai/extensions-lib	^0.2.0
+    @types/node	^20.0.0
+    @types/react	^18.0.0
+    autoprefixer	^10.4.27
+    next	^14.0.0
+    postcss	^8.5.8
+    react	^18.0.0
+    react-dom	^18.0.0
+    tailwindcss	^3.4.19
+    typescript	^5.0.0
+
+### ./kz-spire/frontend  —  frontend  (27 libs)
+    @eslint/js	^10.0.1
+    @fontsource/ibm-plex-mono	^5.2.7
+    @fontsource/ibm-plex-sans	^5.2.8
+    @fontsource/jetbrains-mono	^5.2.8
+    @kamiwaza-ai/extensions-lib	^0.2.0
+    @tailwindcss/vite	^4.2.4
+    @types/node	^24.12.2
+    @types/react	^19.2.14
+    @types/react-dom	^19.2.3
+    @vitejs/plugin-react	^6.0.1
+    clsx	^2.1.1
+    eslint	^10.2.1
+    eslint-plugin-react-hooks	^7.1.1
+    eslint-plugin-react-refresh	^0.5.2
+    globals	^17.5.0
+    maplibre-gl	^5.24.0
+    milsymbol	^3.0.4
+    react	^19.2.5
+    react-dom	^19.2.5
+    react-map-gl	^8.1.1
+    react-router-dom	^7.14.2
+    recharts	^3.8.1
+    tailwindcss	^4.2.4
+    typescript	~6.0.2
+    typescript-eslint	^8.58.2
+    vite	^8.0.10
+    zustand	^5.0.12
+
+### ./kz-spire/marlog/artifacts/api-server  —  @workspace/api-server  (16 libs)
+    @types/cookie-parser	^1.4.10
+    @types/cors	^2.8.19
+    @types/express	^5.0.6
+    @types/node	catalog:
+    @workspace/api-zod	workspace:*
+    @workspace/db	workspace:*
+    cookie-parser	^1.4.7
+    cors	^2
+    drizzle-orm	catalog:
+    esbuild	^0.27.3
+    esbuild-plugin-pino	^2.3.3
+    express	^5
+    pino	^9
+    pino-http	^10
+    pino-pretty	^13
+    thread-stream	3.1.0
+
+### ./kz-spire/marlog/artifacts/logistics  —  @workspace/logistics  (63 libs)
+    @hookform/resolvers	^3.10.0
+    @radix-ui/react-accordion	^1.2.4
+    @radix-ui/react-alert-dialog	^1.1.7
+    @radix-ui/react-aspect-ratio	^1.1.3
+    @radix-ui/react-avatar	^1.1.4
+    @radix-ui/react-checkbox	^1.1.5
+    @radix-ui/react-collapsible	^1.1.4
+    @radix-ui/react-context-menu	^2.2.7
+    @radix-ui/react-dialog	^1.1.7
+    @radix-ui/react-dropdown-menu	^2.1.7
+    @radix-ui/react-hover-card	^1.1.7
+    @radix-ui/react-label	^2.1.3
+    @radix-ui/react-menubar	^1.1.7
+    @radix-ui/react-navigation-menu	^1.2.6
+    @radix-ui/react-popover	^1.1.7
+    @radix-ui/react-progress	^1.1.3
+    @radix-ui/react-radio-group	^1.2.4
+    @radix-ui/react-scroll-area	^1.2.4
+    @radix-ui/react-select	^2.1.7
+    @radix-ui/react-separator	^1.1.3
+    @radix-ui/react-slider	^1.2.4
+    @radix-ui/react-slot	^1.2.0
+    @radix-ui/react-switch	^1.1.4
+    @radix-ui/react-tabs	^1.1.4
+    @radix-ui/react-toast	^1.2.7
+    @radix-ui/react-toggle	^1.1.3
+    @radix-ui/react-toggle-group	^1.1.3
+    @radix-ui/react-tooltip	^1.2.0
+    @replit/vite-plugin-cartographer	catalog:
+    @replit/vite-plugin-dev-banner	catalog:
+    @replit/vite-plugin-runtime-error-modal	catalog:
+    @tailwindcss/typography	^0.5.15
+    @tailwindcss/vite	catalog:
+    @tanstack/react-query	catalog:
+    @types/node	catalog:
+    @types/react	catalog:
+    @types/react-dom	catalog:
+    @vitejs/plugin-react	catalog:
+    @workspace/api-client-react	workspace:*
+    class-variance-authority	catalog:
+    clsx	catalog:
+    cmdk	^1.1.1
+    date-fns	^3.6.0
+    embla-carousel-react	^8.6.0
+    framer-motion	catalog:
+    input-otp	^1.4.2
+    lucide-react	catalog:
+    next-themes	^0.4.6
+    react	catalog:
+    react-day-picker	^9.11.1
+    react-dom	catalog:
+    react-hook-form	^7.55.0
+    react-icons	^5.4.0
+    react-resizable-panels	^2.1.7
+    recharts	^2.15.2
+    sonner	^2.0.7
+    tailwind-merge	catalog:
+    tailwindcss	catalog:
+    tw-animate-css	^1.4.0
+    vaul	^1.1.2
+    vite	catalog:
+    wouter	^3.3.5
+    zod	catalog:
+
+### ./kz-spire/marlog/lib/api-client-react  —  @workspace/api-client-react  (2 libs)
+    @tanstack/react-query	catalog:
+    react	>=18
+
+### ./kz-spire/marlog/lib/api-spec  —  @workspace/api-spec  (1 libs)
+    orval	^8.5.2
+
+### ./kz-spire/marlog/lib/api-zod  —  @workspace/api-zod  (1 libs)
+    zod	catalog:
+
+### ./kz-spire/marlog/lib/db  —  @workspace/db  (7 libs)
+    @types/node	catalog:
+    @types/pg	^8.18.0
+    drizzle-kit	^0.31.9
+    drizzle-orm	catalog:
+    drizzle-zod	^0.8.3
+    pg	^8.20.0
+    zod	catalog:
+
+### ./kz-spire/marlog  —  workspace  (3 libs)
+    @replit/connectors-sdk	^0.4.0
+    prettier	^3.8.1
+    typescript	~5.9.2
+
+### ./kz-spire/marlog/scripts  —  @workspace/scripts  (4 libs)
+    @types/node	catalog:
+    @workspace/db	workspace:*
+    drizzle-orm	catalog:
+    tsx	catalog:
+
+### ./kz-spire  —  workspace  (2 libs)
+    playwright	^1.59.1
+    tsx	^4.21.0
+
+### ./lidar-data-generator/Lidar-Collector  —  (unnamed)  (1 libs)
+    ws	^8.18.3
+
+### ./link16/apps/link16/frontend  —  link16-web-ui  (13 libs)
+    @types/d3	^7.4.3
+    @types/leaflet	^1.9.12
+    @types/react	^18.3.12
+    @types/react-dom	^18.3.1
+    @vitejs/plugin-react	^4.3.4
+    d3	^7.9.0
+    leaflet	^1.9.4
+    react	^18.3.1
+    react-dom	^18.3.1
+    react-leaflet	^4.2.1
+    typescript	^5.6.3
+    vite	^5.4.11
+    zustand	^4.5.5
+
+### ./link16/shared-platform/typescript/kamiwaza-auth  —  @kamiwaza/auth  (11 libs)
+    @types/node	^20.0.0
+    @types/react	^18.0.0
+    @types/react-dom	^18.0.0
+    @types/uuid	^9.0.0
+    next	>=14.0.0
+    next	^16.1.7
+    react	>=18.0.0
+    react-dom	>=18.0.0
+    tsup	^8.0.0
+    typescript	^5.0.0
+    uuid	^9.0.0
+
+### ./link16/shared-platform/typescript/kamiwaza-client  —  @kamiwaza/client  (5 libs)
+    @types/node	^20.0.0
+    tsup	^8.0.0
+    typescript	^5.0.0
+    vitest	^1.0.0
+    zod	^3.23.0
+
+### ./link16/tmp  —  (unnamed)  (1 libs)
+    playwright	^1.59.1
+
+### ./ontology-appgardern-app-graphrag/frontend  —  frontend  (34 libs)
+    @eslint/eslintrc	^3
+    @radix-ui/react-dialog	^1.1.2
+    @radix-ui/react-label	^2.1.1
+    @radix-ui/react-progress	^1.1.1
+    @radix-ui/react-select	^2.1.4
+    @radix-ui/react-tabs	^1.1.1
+    @tailwindcss/postcss	^4
+    @tanstack/react-query	^5.66.4
+    @tanstack/react-query-devtools	^5.66.4
+    @testing-library/jest-dom	^6.6.3
+    @testing-library/react	^16.1.0
+    @testing-library/user-event	^14.6.1
+    @types/node	^20
+    @types/react	^19
+    @types/react-dom	^19
+    @vitejs/plugin-react	^5.0.3
+    axios	^1.6.0
+    class-variance-authority	^0.7.1
+    clsx	^2.1.1
+    date-fns	^4.1.0
+    eslint	^9
+    eslint-config-next	15.5.3
+    jsdom	^26.0.0
+    lucide-react	^0.544.0
+    next	15.5.3
+    react	19.1.0
+    react-dom	19.1.0
+    react-force-graph-2d	^1.29.0
+    sonner	^1.7.2
+    tailwind-merge	^3.3.1
+    tailwindcss	^4
+    tw-animate-css	^1.3.8
+    typescript	^5
+    vitest	^2.1.4
+
+### ./ostraca-voice-transcriber/frontend  —  frontend  (26 libs)
+    @eslint/js	^9.39.1
+    @tailwindcss/postcss	^4.1.18
+    @tanstack/react-query	^5.90.16
+    @types/node	^24.10.1
+    @types/react	^19.2.5
+    @types/react-dom	^19.2.3
+    @vitejs/plugin-react	^5.1.1
+    autoprefixer	^10.4.23
+    axios	^1.13.2
+    date-fns	^4.1.0
+    eslint	^9.39.1
+    eslint-plugin-react-hooks	^7.0.1
+    eslint-plugin-react-refresh	^0.4.24
+    globals	^16.5.0
+    lucide-react	^0.562.0
+    postcss	^8.5.6
+    react	^19.2.0
+    react-dom	^19.2.0
+    react-hot-toast	^2.6.0
+    react-markdown	^10.1.0
+    react-router-dom	^7.12.0
+    recharts	^3.7.0
+    tailwindcss	^4.1.18
+    typescript	~5.9.3
+    typescript-eslint	^8.46.4
+    vite	^7.2.4
+
+### ./spire/frontend  —  frontend  (26 libs)
+    @eslint/js	^10.0.1
+    @fontsource/ibm-plex-mono	^5.2.7
+    @fontsource/ibm-plex-sans	^5.2.8
+    @fontsource/jetbrains-mono	^5.2.8
+    @tailwindcss/vite	^4.2.4
+    @types/node	^24.12.2
+    @types/react	^19.2.14
+    @types/react-dom	^19.2.3
+    @vitejs/plugin-react	^6.0.1
+    clsx	^2.1.1
+    eslint	^10.2.1
+    eslint-plugin-react-hooks	^7.1.1
+    eslint-plugin-react-refresh	^0.5.2
+    globals	^17.5.0
+    maplibre-gl	^5.24.0
+    milsymbol	^3.0.4
+    react	^19.2.5
+    react-dom	^19.2.5
+    react-map-gl	^8.1.1
+    react-router-dom	^7.14.2
+    recharts	^3.8.1
+    tailwindcss	^4.2.4
+    typescript	~6.0.2
+    typescript-eslint	^8.58.2
+    vite	^8.0.10
+    zustand	^5.0.12
+
+### ./spire/marlog/artifacts/api-server  —  @workspace/api-server  (16 libs)
+    @types/cookie-parser	^1.4.10
+    @types/cors	^2.8.19
+    @types/express	^5.0.6
+    @types/node	catalog:
+    @workspace/api-zod	workspace:*
+    @workspace/db	workspace:*
+    cookie-parser	^1.4.7
+    cors	^2
+    drizzle-orm	catalog:
+    esbuild	^0.27.3
+    esbuild-plugin-pino	^2.3.3
+    express	^5
+    pino	^9
+    pino-http	^10
+    pino-pretty	^13
+    thread-stream	3.1.0
+
+### ./spire/marlog/artifacts/logistics  —  @workspace/logistics  (63 libs)
+    @hookform/resolvers	^3.10.0
+    @radix-ui/react-accordion	^1.2.4
+    @radix-ui/react-alert-dialog	^1.1.7
+    @radix-ui/react-aspect-ratio	^1.1.3
+    @radix-ui/react-avatar	^1.1.4
+    @radix-ui/react-checkbox	^1.1.5
+    @radix-ui/react-collapsible	^1.1.4
+    @radix-ui/react-context-menu	^2.2.7
+    @radix-ui/react-dialog	^1.1.7
+    @radix-ui/react-dropdown-menu	^2.1.7
+    @radix-ui/react-hover-card	^1.1.7
+    @radix-ui/react-label	^2.1.3
+    @radix-ui/react-menubar	^1.1.7
+    @radix-ui/react-navigation-menu	^1.2.6
+    @radix-ui/react-popover	^1.1.7
+    @radix-ui/react-progress	^1.1.3
+    @radix-ui/react-radio-group	^1.2.4
+    @radix-ui/react-scroll-area	^1.2.4
+    @radix-ui/react-select	^2.1.7
+    @radix-ui/react-separator	^1.1.3
+    @radix-ui/react-slider	^1.2.4
+    @radix-ui/react-slot	^1.2.0
+    @radix-ui/react-switch	^1.1.4
+    @radix-ui/react-tabs	^1.1.4
+    @radix-ui/react-toast	^1.2.7
+    @radix-ui/react-toggle	^1.1.3
+    @radix-ui/react-toggle-group	^1.1.3
+    @radix-ui/react-tooltip	^1.2.0
+    @replit/vite-plugin-cartographer	catalog:
+    @replit/vite-plugin-dev-banner	catalog:
+    @replit/vite-plugin-runtime-error-modal	catalog:
+    @tailwindcss/typography	^0.5.15
+    @tailwindcss/vite	catalog:
+    @tanstack/react-query	catalog:
+    @types/node	catalog:
+    @types/react	catalog:
+    @types/react-dom	catalog:
+    @vitejs/plugin-react	catalog:
+    @workspace/api-client-react	workspace:*
+    class-variance-authority	catalog:
+    clsx	catalog:
+    cmdk	^1.1.1
+    date-fns	^3.6.0
+    embla-carousel-react	^8.6.0
+    framer-motion	catalog:
+    input-otp	^1.4.2
+    lucide-react	catalog:
+    next-themes	^0.4.6
+    react	catalog:
+    react-day-picker	^9.11.1
+    react-dom	catalog:
+    react-hook-form	^7.55.0
+    react-icons	^5.4.0
+    react-resizable-panels	^2.1.7
+    recharts	^2.15.2
+    sonner	^2.0.7
+    tailwind-merge	catalog:
+    tailwindcss	catalog:
+    tw-animate-css	^1.4.0
+    vaul	^1.1.2
+    vite	catalog:
+    wouter	^3.3.5
+    zod	catalog:
+
+### ./spire/marlog/lib/api-client-react  —  @workspace/api-client-react  (2 libs)
+    @tanstack/react-query	catalog:
+    react	>=18
+
+### ./spire/marlog/lib/api-spec  —  @workspace/api-spec  (1 libs)
+    orval	^8.5.2
+
+### ./spire/marlog/lib/api-zod  —  @workspace/api-zod  (1 libs)
+    zod	catalog:
+
+### ./spire/marlog/lib/db  —  @workspace/db  (7 libs)
+    @types/node	catalog:
+    @types/pg	^8.18.0
+    drizzle-kit	^0.31.9
+    drizzle-orm	catalog:
+    drizzle-zod	^0.8.3
+    pg	^8.20.0
+    zod	catalog:
+
+### ./spire/marlog  —  workspace  (3 libs)
+    @replit/connectors-sdk	^0.4.0
+    prettier	^3.8.1
+    typescript	~5.9.2
+
+### ./spire/marlog/scripts  —  @workspace/scripts  (4 libs)
+    @types/node	catalog:
+    @workspace/db	workspace:*
+    drizzle-orm	catalog:
+    tsx	catalog:
+
+### ./spire  —  workspace  (2 libs)
+    playwright	^1.59.1
+    tsx	^4.21.0
+
+======================================================================
+ LIBRARY USAGE ACROSS ALL PROJECTS (most-used first)
+======================================================================
+LIBRARY                                  PROJECTS SAMPLE VERSIONS
+---------------------------------------- -------- ---------------
+typescript                               57       ^5, ^5.0.0, ~5.6.0, ^5.3.0, >=5.0.0, ~5.9.3, ^5.2.0, ^5.8.3, ^5.7.3, ^4.9.5, ~6.0.2, ~5.9.2, ^5.6.3
+@types/node                              50       ^20, ^20.0.0, ^20.10.0, ^24.10.1, ^22.15.21, ^22.10.5, ^24, ^24.12.2, catalog:
+react                                    50       ^19.0.0, ^18.0.0, 19.0.0-rc-66855b96-20241106, 19.1.5, >=18.0.0, ^18.3.1, ^18.2.0, ^19.2.0, 18.3.1, 19.1.0, ^19.2.5, catalog:, >=18
+react-dom                                47       ^19.0.0, ^18.0.0, 19.0.0-rc-66855b96-20241106, 19.1.5, >=18.0.0, ^18.3.1, ^19.2.0, ^18.2.0, 18.3.1, 19.1.0, ^19.2.5, catalog:
+@types/react                             45       ^19, ^18.0.0, ^18, ^18.3.0, ^18.2.0, ^19.2.5, ^18.2.43, ^18.3.22, ^18.3.12, ^19.2.14, catalog:
+@types/react-dom                         39       ^19, ^18, ^18.0.0, ^18.3.0, ^19.2.3, ^18.2.17, ^18.3.7, ^18.3.1, catalog:
+tailwindcss                              37       ^4, ^3.4.19, ^3.4.14, ^3.4.18, ^3.3.6, ^3.4.17, ^4.0.0, ^4.2.4, catalog:, ^4.1.18
+eslint                                   30       ^9, ^9.12.0, ^8.56.0, ^9.39.1, ^9.27.0, ^8.57.1, ^9.18.0, ^10.2.1
+vitest                                   26       ^1.6.0, ^1.0.0, ^2.1.0, ^2.0.0, ^4.0.15, ^3.2.4, ^3.2.3, ^2.1.4
+@vitejs/plugin-react                     25       ^4.3.4, ^4.3.0, ^5.1.1, ^4.2.1, ^5.0.4, ^6.0.1, catalog:, ^5.0.3
+next                                     25       15.3.4, ^14.0.0, 15.0.3, 15.5.15, >=14.0.0, 15.3.0, ^16.1.7, 15.3.0-canary.31, 15.5.6, 15.5.3
+clsx                                     22       ^2.1.1, ^2.0.0, catalog:
+postcss                                  22       ^8.5.8, ^8.4.49, ^8.4.47, ^8.5.6, ^8.4.32, ^8.5.3
+@tanstack/react-query                    21       ^5.59.0, ^5.90.6, ^5.72.2, ^5.60.0, catalog:, ^5.66.4, ^5.90.16
+autoprefixer                             20       ^10.4.27, ^10.4.20, ^10.4.22, ^10.4.16, ^10.4.23
+vite                                     20       ^5.4.0, ^7.2.4, ^5.0.8, ^7.2.2, ^6.0.0, ^8.0.10, catalog:, ^5.4.11
+@testing-library/jest-dom                17       ^6.4.2, ^6.6.0, ^6.9.1, ^6.6.3
+@testing-library/react                   17       ^16.0.1, ^16.0.0, ^16.3.0, ^16.1.0
+lucide-react                             17       ^0.525.0, ^0.552.0, ^0.487.0, ^0.556.0, ^0.446.0, catalog:, ^0.544.0, ^0.562.0
+tailwind-merge                           17       ^3.3.1, ^3.2.0, ^3.4.0, ^2.5.2, catalog:
+class-variance-authority                 16       ^0.7.1, ^0.7.0, catalog:
+jsdom                                    16       ^25.0.1, ^27.3.0, ^27.0.0, ^26.0.0
+tsup                                     16       ^8.0.0
+zod                                      16       ^3.23.0, ^3.24.2, ^3.23.8, catalog:
+eslint-plugin-react-hooks                14       ^5.0.0, ^7.0.1, ^7.1.1
+eslint-plugin-react-refresh              14       ^0.4.12, ^0.4.24, ^0.5.2
+react-markdown                           13       ^10.1.0, ^9.0.1
+react-router-dom                         13       ^6.28.0, ^6.24.1, ^7.14.2, ^7.12.0
+tw-animate-css                           13       ^1.3.4, ^1.4.0, ^1.2.5, ^1.3.5, ^1.3.8
+eslint-config-next                       12       15.3.4, 15.5.15, 15.3.0, 15.1.8, 15.5.6, 15.5.3
+remark-gfm                               12       ^4.0.1, ^4.0.0
+zustand                                  12       ^5.0.0, ^5.0.12, ^4.5.5
+@tailwindcss/postcss                     11       ^4, ^4.1.18
+@vitest/coverage-v8                      11       ^2.1.0, ^4.0.15, ^3.2.3
+date-fns                                 11       ^4.1.0, ^3.6.0
+@eslint/eslintrc                         10       ^3
+@platform/types                          10       workspace:*
+keycloak-js                              10       ^26.0.0, ^24.0.0
+@platform/auth-utils                     9        workspace:*
+@vitest/ui                               9        ^2.1.0
+sonner                                   9        ^2.0.7, ^1.5.0, ^1.7.2
+drizzle-orm                              8        ^0.34.0, catalog:
+uuid                                     8        ^9.0.0, ^13.0.0
+@eslint/js                               7        ^9.39.1, ^9.32.0, ^9.18.0, ^10.0.1
+@types/uuid                              7        ^9.0.0
+axios                                    7        ^1.8.4, ^1.13.2, ^1.6.0, ^1.7.9
+globals                                  7        ^16.5.0, ^16.3.0, ^16.0.0, ^17.5.0
+@kamiwaza-ai/extensions-lib              6        {{ts_runtime_lib_version}}, ^0.2.0
+@playwright/test                         6        ^1.51.1, ^1.59.1, ^1.49.1
+@radix-ui/react-label                    6        ^2.1.8, ^2.1.0, ^2.1.3, ^2.1.1
+@radix-ui/react-select                   6        ^2.2.6, ^2.1.2, ^2.1.7, ^2.1.4
+@radix-ui/react-slot                     6        ^1.2.4, ^1.1.0, ^1.2.0
+next-themes                              6        ^0.4.6, ^0.3.0
+tsx                                      6        ^4.19.4, catalog:, ^4.21.0
+typescript-eslint                        6        ^8.46.4, ^8.20.0, ^8.58.2
+@radix-ui/react-dialog                   5        ^1.1.2, ^1.1.7
+@radix-ui/react-dropdown-menu            5        ^2.1.16, ^2.1.2, ^2.1.7
+@tailwindcss/typography                  5        ^0.5.16, ^0.5.15
+@tailwindcss/vite                        5        ^4.0.0, ^4.2.4, catalog:
+@testing-library/user-event              5        ^14.6.1
+prettier                                 5        ^3.2.0, ^3.6.2, ^3.4.2, ^3.8.1
+react-pdf                                5        ^10.2.0, ^9.1.0
+recharts                                 5        ^3.8.1, ^2.15.2, ^3.7.0
+@radix-ui/react-alert-dialog             4        ^1.1.2, ^1.1.7
+@radix-ui/react-separator                4        ^1.1.0, ^1.1.3
+@radix-ui/react-tooltip                  4        ^1.1.3, ^1.2.0
+@workspace/db                            4        workspace:*
+drizzle-kit                              4        ^0.25.0, ^0.31.9
+framer-motion                            4        ^11.3.19, catalog:
+playwright                               4        ^1.56.1, ^1.59.1
+react-resizable-panels                   4        ^2.1.7
+react-textarea-autosize                  4        ^8.5.9
+tailwindcss-animate                      4        ^1.0.7
+@hookform/resolvers                      3        ^5.0.1, ^3.10.0
+@kamiwaza/auth                           3        file:kamiwaza-auth-0.2.0.tgz
+@radix-ui/react-checkbox                 3        ^1.3.3, ^1.1.5
+@radix-ui/react-progress                 3        ^1.1.3, ^1.1.1
+@radix-ui/react-tabs                     3        ^1.1.4, ^1.1.1
+@types/papaparse                         3        ^5.3.16, ^5.3.15
+eslint-config-prettier                   3        ^9.1.0, ^10.0.1
+geist                                    3        ^1.3.1
+papaparse                                3        ^5.5.2, ^5.4.1
+react-hook-form                          3        ^7.55.0
+react-icons                              3        ^5.4.0
+@ai-sdk/openai-compatible                2        ^0.2.14
+@ai-sdk/react                            2        ^1.2.11
+@ai-sdk/xai                              2        ^1.2.15
+@biomejs/biome                           2        1.9.4
+@codemirror/lang-javascript              2        ^6.2.2
+@codemirror/lang-python                  2        ^6.1.6
+@codemirror/state                        2        ^6.5.0
+@codemirror/theme-one-dark               2        ^6.1.2
+@codemirror/view                         2        ^6.35.3
+@docusaurus/core                         2        ^3.9.2
+@docusaurus/module-type-aliases          2        ^3.9.2
+@docusaurus/plugin-content-blog          2        ^3.9.2
+@docusaurus/preset-classic               2        ^3.9.2
+@docusaurus/theme-classic                2        ^3.9.2
+@docusaurus/theme-mermaid                2        ^3.9.2
+@docusaurus/tsconfig                     2        ^3.9.2
+@docusaurus/types                        2        ^3.9.2
+@fontsource/ibm-plex-mono                2        ^5.2.7
+@fontsource/ibm-plex-sans                2        ^5.2.8
+@fontsource/jetbrains-mono               2        ^5.2.8
+@mdx-js/react                            2        ^3.0.0
+@opentelemetry/api                       2        ^1.9.0
+@opentelemetry/api-logs                  2        ~0.53.0
+@opentelemetry/instrumentation           2        ~0.53.0
+@opentelemetry/sdk-logs                  2        ~0.53.0
+@radix-ui/react-accordion                2        ^1.2.4
+@radix-ui/react-aspect-ratio             2        ^1.1.3
+@radix-ui/react-avatar                   2        ^1.1.4
+@radix-ui/react-collapsible              2        ^1.1.4
+@radix-ui/react-context-menu             2        ^2.2.7
+@radix-ui/react-hover-card               2        ^1.1.7
+@radix-ui/react-icons                    2        ^1.3.0
+@radix-ui/react-menubar                  2        ^1.1.7
+@radix-ui/react-navigation-menu          2        ^1.2.6
+@radix-ui/react-popover                  2        ^1.1.7
+@radix-ui/react-radio-group              2        ^1.2.4
+@radix-ui/react-scroll-area              2        ^1.2.4
+@radix-ui/react-slider                   2        ^1.2.4
+@radix-ui/react-switch                   2        ^1.1.4
+@radix-ui/react-toast                    2        ^1.2.7
+@radix-ui/react-toggle                   2        ^1.1.3
+@radix-ui/react-toggle-group             2        ^1.1.3
+@radix-ui/react-visually-hidden          2        ^1.1.0
+@replit/connectors-sdk                   2        ^0.4.0
+@replit/vite-plugin-cartographer         2        catalog:
+@replit/vite-plugin-dev-banner           2        catalog:
+@replit/vite-plugin-runtime-error-modal  2        catalog:
+@types/cookie-parser                     2        ^1.4.10
+@types/cors                              2        ^2.8.19
+@types/cytoscape                         2        ^3.31.0
+@types/cytoscape-fcose                   2        ^2.2.5
+@types/d3-scale                          2        ^4.0.9
+@types/express                           2        ^5.0.6
+@types/leaflet                           2        ^1.9.21, ^1.9.12
+@types/pdf-parse                         2        ^1.1.5
+@types/pg                                2        ^8.18.0
+@vercel/analytics                        2        ^1.3.1
+@vercel/blob                             2        ^0.24.1
+@vercel/functions                        2        ^2.0.0
+@vercel/otel                             2        ^1.12.0
+@vercel/postgres                         2        ^0.10.0
+@workspace/api-client-react              2        workspace:*
+@workspace/api-zod                       2        workspace:*
+ai                                       2        4.3.19
+bcrypt-ts                                2        ^5.0.2
+classnames                               2        ^2.5.1
+cmdk                                     2        ^1.1.1
+codemirror                               2        ^6.0.1
+cookie-parser                            2        ^1.4.7
+cors                                     2        ^2
+cytoscape                                2        ^3.33.2
+cytoscape-fcose                          2        ^2.2.0
+d3                                       2        ^7.9.0
+diff-match-patch                         2        ^1.0.5
+dotenv                                   2        ^16.4.5
+drizzle-zod                              2        ^0.8.3
+embla-carousel-react                     2        ^8.6.0
+esbuild                                  2        ^0.27.3
+esbuild-plugin-pino                      2        ^2.3.3
+eslint-import-resolver-typescript        2        ^3.10.1
+eslint-plugin-tailwindcss                2        ^3.18.0
+exceljs                                  2        ^4.4.0
+express                                  2        ^5
+fast-deep-equal                          2        ^3.1.3
+gh-pages                                 2        ^6.2.0
+happy-dom                                2        ^20.0.0
+input-otp                                2        ^1.4.2
+js-yaml                                  2        ^4.1.0
+leaflet                                  2        ^1.9.4
+maplibre-gl                              2        ^5.24.0
+milsymbol                                2        ^3.0.4
+nanoid                                   2        ^5.0.8
+orderedmap                               2        ^2.1.1
+orval                                    2        ^8.5.2
+pg                                       2        ^8.20.0
+pino                                     2        ^9
+pino-http                                2        ^10
+pino-pretty                              2        ^13
+postgres                                 2        ^3.4.4
+prism-react-renderer                     2        ^2.3.0
+prosemirror-example-setup                2        ^1.2.3
+prosemirror-inputrules                   2        ^1.4.0
+prosemirror-markdown                     2        ^1.13.1
+prosemirror-model                        2        ^1.23.0
+prosemirror-schema-basic                 2        ^1.2.3
+prosemirror-schema-list                  2        ^1.4.1
+prosemirror-state                        2        ^1.4.3
+prosemirror-view                         2        ^1.34.3
+react-data-grid                          2        7.0.0-beta.47
+react-day-picker                         2        ^9.11.1
+react-leaflet                            2        ^5.0.0, ^4.2.1
+react-map-gl                             2        ^8.1.1
+redis                                    2        ^5.0.0
+resumable-stream                         2        ^2.0.0
+sass                                     2        ^1.83.0, ^1.93.3
+server-only                              2        ^0.0.1
+swr                                      2        ^2.2.5
+thread-stream                            2        3.1.0
+undici                                   2        ^7.10.0
+unist-util-visit                         2        ^5.0.0
+usehooks-ts                              2        ^3.1.0
+vaul                                     2        ^1.1.2
+vis-data                                 2        ^8.0.3
+vis-network                              2        ^10.0.2
+wouter                                   2        ^3.3.5
+xlsx                                     2        ^0.18.5
+@babel/core                              1        ^7.26.0
+@babel/plugin-proposal-private-property-in-object 1        ^7.21.11
+@babel/preset-env                        1        ^7.26.0
+@babel/preset-react                      1        ^7.26.3
+@chromatic-com/storybook                 1        ^5.0.0
+@commitlint/cli                          1        ^19.0.0
+@commitlint/config-conventional          1        ^19.0.0
+@docusaurus/theme-common                 1        ^3.9.2
+@easyops-cn/docusaurus-search-local      1        ^0.51.1
+@emotion/react                           1        ^11.14.0
+@emotion/styled                          1        ^11.14.0
+@eslint/compat                           1        ^1.2.5
+@inductiv/node-red-openai-api            1        *
+@internationalized/date                  1        ^3.10.1
+@lucide/svelte                           1        ^0.515.0
+@modelcontextprotocol/sdk                1        ^1.0.4
+@mui/icons-material                      1        ^6.2.0
+@mui/material                            1        ^6.2.0
+@popperjs/core                           1        ^2.11.8
+@storybook/addon-a11y                    1        ^10.2.4
+@storybook/addon-docs                    1        ^10.2.4
+@storybook/addon-svelte-csf              1        ^5.0.10
+@storybook/addon-vitest                  1        ^10.2.4
+@storybook/sveltekit                     1        ^10.2.4
+@supcon-international/node-red-dev-copilot 1        *
+@sveltejs/adapter-static                 1        ^3.0.10
+@sveltejs/kit                            1        ^2.48.4
+@sveltejs/vite-plugin-svelte             1        ^6.2.1
+@tailwindcss/aspect-ratio                1        ^0.4.2
+@tailwindcss/forms                       1        ^0.5.9
+@tanstack/react-query-devtools           1        ^5.66.4
+@types/d3                                1        ^7.4.3
+@types/fs-extra                          1        ^11.0.0
+@types/js-yaml                           1        ^4.0.5
+@types/puppeteer                         1        ^7.0.4
+@types/react-plotly.js                   1        ^2.6.3
+@vitest/browser                          1        ^3.2.3
+@xyflow/react                            1        ^12.4.0
+babel-loader                             1        ^9.2.1
+bits-ui                                  1        ^2.14.4
+bootstrap                                1        ^5.3.3
+chart.js                                 1        ^4.4.8
+chokidar                                 1        ^5.0.0
+copy-webpack-plugin                      1        ^12.0.2
+cross-env                                1        ^10.0.0
+css-loader                               1        ^7.1.2
+dexie                                    1        ^4.0.11
+dompurify                                1        ^3.3.2
+elkjs                                    1        ^0.11.1
+eslint-plugin-react                      1        ^7.37.5
+eslint-plugin-storybook                  1        ^10.2.4
+eslint-plugin-svelte                     1        ^3.0.0
+fflate                                   1        ^0.8.2
+fs-extra                                 1        ^11.0.0
+highlight.js                             1        ^11.11.1
+html-webpack-plugin                      1        ^5.6.3
+http-proxy                               1        ^1.18.1
+http-server                              1        ^14.1.1
+husky                                    1        ^9.0.0
+identity-obj-proxy                       1        ^3.0.0
+jb55/rotate-bits.h                       1        0.1.1
+jest                                     1        ^29.7.0
+jest-environment-jsdom                   1        ^29.7.0
+jest-transform-stub                      1        ^2.0.0
+jose                                     1        ^5.2.0
+js-cookie                                1        ^3.0.5
+lint-staged                              1        ^15.0.0
+mdast                                    1        ^3.0.0
+mdast-util-to-string                     1        ^4.0.0
+mdsvex                                   1        ^0.12.3
+mode-watcher                             1        ^1.1.0
+mui-styles                               1        ^2.0.6
+pdf-lib                                  1        ^1.17.1
+pdfjs-dist                               1        ^5.4.54
+plotly.js-cartesian-dist-min             1        ^2.35.2
+prettier-plugin-svelte                   1        ^3.3.3
+prettier-plugin-tailwindcss              1        ^0.6.11
+puppeteer                                1        ^23.0.0
+react-bootstrap                          1        ^2.10.6
+react-chartjs-2                          1        ^5.3.0
+react-dropzone                           1        ^14.3.8
+react-force-graph-2d                     1        ^1.29.0
+react-hot-toast                          1        ^2.6.0
+react-joyride                            1        ^2.9.3
+react-modal                              1        ^3.16.1
+react-plotly.js                          1        ^2.6.0
+react-router                             1        ^6.24.1
+react-scripts                            1        ^5.0.1
+rehype-highlight                         1        ^7.0.2
+rehype-katex                             1        ^7.0.1
+rehype-stringify                         1        ^10.0.1
+remark                                   1        ^15.0.1
+remark-breaks                            1        ^4.0.0
+remark-html                              1        ^16.0.1
+remark-math                              1        ^6.0.0
+remark-rehype                            1        ^11.1.2
+sass-loader                              1        ^16.0.4
+serve                                    1        ^14.2.4
+storybook                                1        ^10.2.4
+style-loader                             1        ^4.0.0
+svelte                                   1        ^5.38.2
+svelte-check                             1        ^4.0.0
+svelte-sonner                            1        ^1.0.5
+swc-loader                               1        ^0.2.6
+tailwind-variants                        1        ^3.2.2
+ts-node                                  1        ^10.9.0
+unified                                  1        ^11.0.5
+vite-plugin-devtools-json                1        ^0.2.0
+vitest-browser-svelte                    1        ^0.1.0
+webpack                                  1        ^5.97.1
+webpack-cli                              1        ^5.1.4
+webpack-dev-server                       1        ^5.2.0
+ws                                       1        ^8.18.3
+yarn                                     1        ^1.22.22
+
+======================================================================
+ 324 distinct libraries across 80 project(s).
+======================================================================

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Offline JS CDN — Library Catalog</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script>
+    // Set the theme before first paint to avoid a flash. Defaults to dark;
+    // a stored choice (from the toggle) wins.
+    (function () {
+      try {
+        document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
+      } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+    })();
+  </script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="brand">
+        <span class="logo">⬡</span>
+        <div>
+          <h1>Offline JS CDN</h1>
+          <p class="tagline">Self-hosted, version-pinned library archive · <a href="/USAGE.md" data-md="/USAGE.md" data-title="How to pull files">how to pull files →</a></p>
+        </div>
+      </div>
+      <div class="searchwrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+        <input id="q" type="search" placeholder="Search libraries by name, description, keyword, version, or date…" autocomplete="off" autofocus />
+        <kbd class="hint">/</kbd>
+      </div>
+      <label class="toggle"><input type="checkbox" id="deps" /> include dependencies</label>
+      <button id="theme" class="iconbtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">🌙</button>
+    </div>
+  </header>
+
+  <div id="secbar" class="secbar" hidden></div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="stats" id="stats"></p>
+      <ul id="list" class="list" role="listbox" aria-label="Libraries"></ul>
+    </aside>
+    <main id="detail" class="detail">
+      <div class="placeholder" id="placeholder">
+        <span class="logo big">⬡</span>
+        <p>Select a library to see its versions, files, and copy-paste snippets.</p>
+      </div>
+    </main>
+  </div>
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h3 id="modal-title">Document</h3>
+        <div class="modal-actions">
+          <a id="modal-dl" class="btn" download>⬇ Download markdown</a>
+          <button class="btn" data-close aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div id="modal-body" class="modal-body markdown"></div>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
