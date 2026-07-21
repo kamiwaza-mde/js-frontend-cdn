@@ -8,6 +8,8 @@
     "fetch": "node scripts/fetch.mjs",
     "update": "node scripts/fetch.mjs --update",
     "catalog": "node scripts/build-catalog.mjs",
+    "check-updates": "node scripts/check-updates.mjs",
+    "rebuild": "bash scripts/rebuild.sh",
     "sbom": "node scripts/lock-to-sbom.mjs",
     "scan": "node scripts/scan-to-catalog.mjs",
     "security": "npm run sbom && npm run scan"

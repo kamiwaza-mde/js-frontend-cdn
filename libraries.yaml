@@ -10,9 +10,46 @@
 #   "latest"   -> resolved to the newest published version AT BUILD TIME and then
 #                 written into libraries.lock.json so future builds are reproducible.
 #
-# Optional per-entry key:
+# Optional per-entry keys:
 #   prune: dist   -> keep only dist/ and umd/ (+ package.json, LICENSE) to shrink
 #                    the image. Omit to keep the whole package (default, most robust).
+#   tags: [...]   -> curated capability / use-case terms. They render as clickable
+#                    chips in the catalog and are weighted heavily in search, so a
+#                    lay search like "pie chart" or "spreadsheet" finds the library
+#                    even when npm's own keywords/description don't mention it.
+#   screenshots:  -> images showcasing the rendered component. Each item is a URL to an
+#     - url: <image url>        image on the project's site/repo (with an optional
+#       caption: <text>         caption). The BUILD downloads each (best-effort — a dead
+#                    URL just warns) and archives it under /media so it serves OFFLINE;
+#                    the running server never fetches them. Shown as thumbnails on the
+#                    library's detail page and in a 90%-viewport lightbox carousel when
+#                    clicked (multiple images become a prev/next carousel).
+#   related:      -> curated links to companion packages the dependency graph can't
+#     - { name: <pkg>, kind: <plugin|wrapper|base|companion> }
+#                    infer. Rendered as a "Plugins & related" section and included in
+#                    search. `kind` reads as "<name> — <kind>":
+#                      plugin    an add-on/extension of this package
+#                      wrapper   bindings that wrap this package (e.g. React bindings)
+#                      base      the underlying package this one wraps/extends
+#                      companion generally used together
+#                    Curate both directions (A lists B, B lists A) for two-way nav.
+#   plugin:       -> marks THIS entry as a plugin/extension of another archived
+#     runtime: <pkg>          library (its required runtime). The catalog then shows a
+#     requires: [<pkg>, ...]  "Required runtime" callout and a combined code snippet that
+#     css: [<path>, ...]      loads the runtime AND this plugin together, in the right
+#     umd: <path>             order. Related links (runtime<->plugin) are derived
+#     esm: <path>             automatically — no need to hand-write them both ways.
+#                      runtime   the base library that must load first (e.g. leaflet).
+#                      requires  OTHER plugins that must load before this one; each MUST
+#                                also be its own manifest entry so it gets archived +
+#                                shown. Chains resolve transitively (A needs B needs C).
+#                      css/umd/esm  optional explicit load paths (relative to the package
+#                                root) used in the combined snippet when the auto-detected
+#                                entry point is wrong/missing for a plugin's odd filenames.
+#
+# NOTE: search ALSO automatically rolls up the npm keywords of each library's whole
+# dependency closure (e.g. d3 inherits "pie/arc/area" from its d3-shape dependency),
+# so `tags` only need the terms you specifically want surfaced/shown as chips.
 #
 # Versions taken from the fleet inventory (see FINDINGS.md). Several libraries are
 # deliberately multi-version because different projects depend on incompatible majors.
@@ -20,77 +57,427 @@
 libraries:
   # --- Charts / plotting ---
   - name: recharts
-    versions: ["2.15.2", "3.8.1"]        # v2/v3 both in use (breaking API changes)
+    versions: ["2.15.4", "3.9.2"]        # v2/v3 both in use (breaking API changes)
+    tags: ["chart", "charts", "react", "bar chart", "line chart", "area chart", "pie chart", "scatter chart", "radar chart", "composable", "svg", "dataviz", "data visualization"]
+    related:
+      - { name: d3, kind: companion }
   - name: chart.js
-    versions: ["4.4.8"]
+    versions: ["4.5.1"]
+    screenshots:
+      - url: 'https://quickchart.io/chart?width=600&height=360&c=%7Btype%3A%27line%27%2Cdata%3A%7Blabels%3A%5B%27Jan%27%2C%27Feb%27%2C%27Mar%27%2C%27Apr%27%2C%27May%27%2C%27Jun%27%5D%2Cdatasets%3A%5B%7Blabel%3A%27Users%27%2Cdata%3A%5B65%2C59%2C80%2C81%2C56%2C95%5D%2Cfill%3Afalse%7D%2C%7Blabel%3A%27Sessions%27%2Cdata%3A%5B28%2C48%2C40%2C65%2C72%2C88%5D%2Cfill%3Afalse%7D%5D%7D%7D'
+        caption: Multi-series line chart rendered with Chart.js
+    tags: ["chart", "charts", "canvas", "bar chart", "line chart", "pie chart", "doughnut chart", "radar chart", "polar chart", "scatter chart", "bubble chart", "dataviz", "data visualization"]
+    related:
+      - { name: react-chartjs-2, kind: wrapper }
   - name: react-chartjs-2
-    versions: ["5.3.0"]
+    versions: ["5.3.1"]
+    screenshots:
+      - url: 'https://quickchart.io/chart?width=600&height=360&c=%7Btype%3A%27bar%27%2Cdata%3A%7Blabels%3A%5B%27North%27%2C%27South%27%2C%27East%27%2C%27West%27%2C%27Central%27%5D%2Cdatasets%3A%5B%7Blabel%3A%272024%27%2Cdata%3A%5B42%2C58%2C35%2C50%2C64%5D%7D%2C%7Blabel%3A%272025%27%2Cdata%3A%5B55%2C47%2C60%2C44%2C72%5D%7D%5D%7D%7D'
+        caption: Grouped bar chart (Chart.js, which react-chartjs-2 wraps)
+    tags: ["chart", "charts", "react", "canvas", "bar chart", "line chart", "pie chart", "doughnut chart", "dataviz"]
+    related:
+      - { name: chart.js, kind: base }
   - name: plotly.js-cartesian-dist-min
-    versions: ["2.35.2"]
+    versions: ["2.35.3", "3.7.0"]
+    screenshots:
+      - url: https://raw.githubusercontent.com/cldougl/plot_images/add_r_img/plotly_2017.png
+        caption: Gallery of Plotly chart types
+    tags: ["chart", "charts", "plotly", "scientific", "scatter plot", "line chart", "bar chart", "heatmap", "box plot", "histogram", "contour", "2d", "cartesian", "dataviz", "data visualization"]
+    related:
+      - { name: react-plotly.js, kind: wrapper }
   - name: react-plotly.js
-    versions: ["2.6.0"]
+    versions: ["2.6.0", "4.0.0"]
+    screenshots:
+      - url: https://raw.githubusercontent.com/cldougl/plot_images/add_r_img/plotly_2017.png
+        caption: Plotly charts (react-plotly.js wraps Plotly)
+    tags: ["chart", "charts", "react", "plotly", "scientific", "scatter plot", "heatmap", "dataviz"]
+    related:
+      - { name: plotly.js-cartesian-dist-min, kind: base }
 
   # --- Graph / network visualization ---
   - name: cytoscape
-    versions: ["3.33.2"]
+    versions: ["3.34.0"]
+    tags: ["graph", "network", "node-link", "graph theory", "nodes", "edges", "network visualization", "layout", "dataviz"]
+    related:
+      - { name: cytoscape-fcose, kind: plugin }
+    screenshots:
+      - url: https://upload.wikimedia.org/wikipedia/commons/5/58/Network_graph_visualization_showing_images_and_users.png
+        caption: Node-link network graph visualization
   - name: cytoscape-fcose
     versions: ["2.2.0"]
+    screenshots:
+      - url: https://raw.githubusercontent.com/iVis-at-Bilkent/cytoscape.js-fcose/master/demo/demo.gif
+        caption: Animated fCoSE force-directed compound layout
+      - url: https://raw.githubusercontent.com/iVis-at-Bilkent/cytoscape.js-fcose/master/demo/incrementalConstraints.gif
+        caption: fCoSE layout with placement constraints
+    tags: ["graph", "network", "layout", "force-directed", "fcose", "compound layout", "cytoscape plugin"]
+    plugin:
+      runtime: cytoscape       # cose-base is pulled in automatically as a dependency
   - name: vis-network
-    versions: ["10.0.2"]
+    versions: ["10.1.0"]
+    screenshots:
+      - url: https://raw.githubusercontent.com/visjs/vis-network/master/common-docs-files/img/network.png
+        caption: Interactive network graph with nodes and edges
+    tags: ["graph", "network", "node-link", "network visualization", "nodes", "edges", "interactive", "dataviz"]
   - name: "@xyflow/react"
-    versions: ["12.4.0"]
+    versions: ["12.11.2"]
+    screenshots:
+      - url: https://reactflow.dev/img/featured/stripe.png
+        caption: Node-based flow diagram
+      - url: https://reactflow.dev/img/featured/typeform.png
+        caption: Branching survey-logic flow
+      - url: https://reactflow.dev/img/featured/doubleloop.png
+        caption: Node-graph dashboard built with React Flow
+    tags: ["graph", "node editor", "flow", "flowchart", "diagram", "react flow", "nodes", "edges", "workflow", "dag", "react"]
   - name: elkjs
     versions: ["0.11.1"]
+    tags: ["graph", "layout", "graph layout", "layered layout", "automatic layout", "diagram", "elk"]
   - name: react-force-graph-2d
-    versions: ["1.29.0"]
+    versions: ["1.29.1"]
+    screenshots:
+      - url: https://vasturiano.github.io/react-force-graph/example/preview.png
+        caption: Force-directed graph of a large node/link dataset
+    tags: ["graph", "network", "force-directed", "force graph", "node-link", "canvas", "2d", "physics", "react"]
+    related:
+      - { name: d3, kind: companion }
   - name: d3
     versions: ["latest"]                 # demonstrates build-time resolve-and-pin
+    screenshots:
+      - url: https://upload.wikimedia.org/wikipedia/commons/e/e3/D3_force_directed_graph_with_magnetic_field.png
+        caption: D3 force-directed graph layout
+    tags: ["dataviz", "data visualization", "svg", "chart", "charts", "pie chart", "bar chart", "line chart", "area chart", "scales", "axes", "force graph", "hierarchy", "treemap", "choropleth", "geo", "map", "contour", "voronoi", "delaunay", "interpolation", "low-level", "primitives"]
 
   # --- Geospatial / mapping ---
   - name: leaflet
     versions: ["1.9.4"]
+    tags: ["map", "maps", "geospatial", "mapping", "gis", "tiles", "markers", "interactive map", "leaflet"]
+    related:
+      - { name: react-leaflet, kind: wrapper }
+    screenshots:
+      - url: https://upload.wikimedia.org/wikipedia/commons/6/6b/DRR-web-map-Marica-RJ-20240207.png
+        caption: Interactive tiled map with markers
+      - url: https://upload.wikimedia.org/wikipedia/commons/b/bb/GpsTrackKonstanzReichenauPhorLeaflet.png
+        caption: GPS track overlaid on a Leaflet map
+      - url: https://upload.wikimedia.org/wikipedia/commons/3/3e/Leaflet_beige_screenshot.png
+        caption: Leaflet map with a custom base layer
   - name: react-leaflet
     versions: ["4.2.1", "5.0.0"]         # v4/v5 both in use
+    screenshots:
+      - url: https://upload.wikimedia.org/wikipedia/commons/a/a8/Leaflet_example.png
+        caption: Interactive map with a marker popup
+      - url: https://upload.wikimedia.org/wikipedia/commons/8/8f/Leaflet_example_2.png
+        caption: Interactive map with zoom controls
+    tags: ["map", "maps", "react", "geospatial", "mapping", "leaflet", "interactive map", "markers"]
+    related:
+      - { name: leaflet, kind: base }
   - name: maplibre-gl
     versions: ["5.24.0"]
+    screenshots:
+      - url: https://maplibre.org/maplibre-gl-js/docs/assets/examples/display-a-map.png
+        caption: Interactive vector map (MapLibre GL JS)
+      - url: https://maplibre.org/maplibre-gl-js/docs/assets/examples/3d-terrain.png
+        caption: 3D terrain relief rendered in WebGL
+    tags: ["map", "maps", "geospatial", "vector tiles", "webgl", "gis", "mapping", "basemap", "maplibre", "mapbox"]
+    related:
+      - { name: react-map-gl, kind: wrapper }
   - name: react-map-gl
     versions: ["8.1.1"]
+    screenshots:
+      - url: https://visgl.github.io/react-map-gl/images/examples/heatmap.jpg
+        caption: Heatmap layer over an interactive map
+      - url: https://visgl.github.io/react-map-gl/images/examples/clusters.jpg
+        caption: Clustered point markers on a map
+    tags: ["map", "maps", "react", "geospatial", "vector tiles", "webgl", "maplibre", "mapbox"]
+    related:
+      - { name: maplibre-gl, kind: base }
 
   # --- Data manipulation / spreadsheets ---
   - name: papaparse
-    versions: ["5.5.2"]
+    versions: ["5.5.4"]
+    tags: ["csv", "csv parser", "parse csv", "delimited", "tsv", "data", "import", "streaming"]
   - name: xlsx
     versions: ["0.18.5"]
+    tags: ["excel", "xlsx", "spreadsheet", "sheetjs", "workbook", "xls", "csv", "ods", "data", "import", "export"]
   - name: exceljs
     versions: ["4.4.0"]
+    tags: ["excel", "xlsx", "spreadsheet", "workbook", "styling", "streaming", "export", "data"]
 
   # --- Document / code editors ---
   - name: codemirror
-    versions: ["6.0.1"]
+    versions: ["6.0.2"]
+    screenshots:
+      - url: https://upload.wikimedia.org/wikipedia/commons/3/32/CodeMirror_with_template_folding_and_line_numbering.jpg
+        caption: Editor with syntax highlighting, folding and line numbers
+      - url: https://upload.wikimedia.org/wikipedia/commons/7/79/Pale_Moon_2017_wikieditor_codemirror_enabled.PNG
+        caption: Live syntax highlighting in an editor
+    tags: ["code editor", "editor", "text editor", "syntax highlighting", "code", "ide", "codemirror"]
+    related:
+      - { name: "@codemirror/state", kind: companion }
+      - { name: "@codemirror/view", kind: companion }
+      - { name: "@codemirror/lang-javascript", kind: plugin }
+      - { name: "@codemirror/lang-python", kind: plugin }
+      - { name: "@codemirror/theme-one-dark", kind: plugin }
   - name: "@codemirror/state"
-    versions: ["6.5.0"]
+    versions: ["6.7.1"]
+    tags: ["code editor", "codemirror", "state", "core"]
+    related:
+      - { name: codemirror, kind: base }
   - name: "@codemirror/view"
-    versions: ["6.35.3"]
+    versions: ["6.43.6"]
+    tags: ["code editor", "codemirror", "view", "dom", "core"]
+    related:
+      - { name: codemirror, kind: base }
   - name: "@codemirror/lang-javascript"
-    versions: ["6.2.2"]
+    versions: ["6.2.5"]
+    tags: ["code editor", "codemirror", "javascript", "typescript", "jsx", "syntax highlighting", "language"]
+    plugin:
+      runtime: codemirror
   - name: "@codemirror/lang-python"
-    versions: ["6.1.6"]
+    versions: ["6.2.1"]
+    tags: ["code editor", "codemirror", "python", "syntax highlighting", "language"]
+    plugin:
+      runtime: codemirror
   - name: "@codemirror/theme-one-dark"
-    versions: ["6.1.2"]
+    versions: ["6.1.3"]
+    tags: ["code editor", "codemirror", "theme", "one dark", "dark theme"]
+    plugin:
+      runtime: codemirror
   - name: pdfjs-dist
-    versions: ["5.4.54"]
+    versions: ["5.7.284", "6.1.200"]
+    screenshots:
+      - url: https://upload.wikimedia.org/wikipedia/commons/8/85/PDF_js_Screenshot_in_Firefox_100.png
+        caption: PDF.js viewer with sidebar and toolbar
+    tags: ["pdf", "pdf viewer", "render pdf", "view pdf", "pdf.js", "canvas", "document"]
+    related:
+      - { name: react-pdf, kind: wrapper }
   - name: pdf-lib
     versions: ["1.17.1"]
+    tags: ["pdf", "create pdf", "edit pdf", "modify pdf", "generate pdf", "forms", "document"]
   - name: react-pdf
-    versions: ["9.1.0", "10.2.0"]        # v9/v10 both in use
+    versions: ["9.2.1", "10.4.1"]        # v9/v10 both in use
+    tags: ["pdf", "react", "pdf viewer", "render pdf", "view pdf", "document"]
+    related:
+      - { name: pdfjs-dist, kind: base }
 
   # --- Animation ---
   - name: framer-motion
-    versions: ["11.3.19"]
+    versions: ["11.18.2", "12.42.2"]
+    tags: ["animation", "animate", "motion", "transitions", "gestures", "spring", "layout animation", "react"]
 
   # --- Client-side data / DB ---
   - name: dexie
-    versions: ["4.0.11"]
+    versions: ["4.4.4"]
+    tags: ["indexeddb", "database", "client-side database", "browser database", "storage", "offline", "persistence", "db"]
+
+  # =========================================================================
+  # PLUGINS — extensions that require a base runtime (shown + loaded together)
+  # =========================================================================
+  # A curated "core" set is ACTIVE below. The long tail is COMMENTED — enable any
+  # by uncommenting and re-running `node scripts/fetch.mjs --update`. Every
+  # `plugin.runtime` must match an archived root above; when a plugin needs another
+  # plugin, list it under `requires:` AND uncomment that plugin's own entry too.
+
+  # --- d3 plugins ---
+  - name: d3-sankey
+    versions: ["0.12.3"]
+    screenshots:
+      - url: https://raw.githubusercontent.com/d3/d3-sankey/master/img/energy.png
+        caption: Energy-flow Sankey diagram
+    tags: ["d3", "d3 plugin", "sankey", "sankey diagram", "flow diagram", "flow", "dataviz"]
+    plugin:
+      runtime: d3
+  - name: d3-cloud
+    versions: ["1.2.9"]
+    screenshots:
+      - url: https://www.jasondavies.com/wordcloud/amazing.png
+        caption: Word cloud sized by word frequency
+    tags: ["d3", "d3 plugin", "word cloud", "wordcloud", "tag cloud", "text layout", "dataviz"]
+    plugin:
+      runtime: d3
+      umd: build/d3.layout.cloud.js   # non-standard filename; exposes d3.layout.cloud
+  - name: d3-hexbin
+    versions: ["0.2.2"]
+    screenshots:
+      - url: https://raw.githubusercontent.com/d3/d3-hexbin/master/img/color.jpg
+        caption: Hexagonal binning plot shaded by count
+      - url: https://raw.githubusercontent.com/d3/d3-hexbin/master/img/bivariate.jpg
+        caption: Bivariate hexbin map
+    tags: ["d3", "d3 plugin", "hexbin", "hexagonal binning", "density", "dataviz"]
+    plugin:
+      runtime: d3
+  # d3 plugins available — uncomment to add:
+  # - name: d3-sankey-circular
+  #   versions: ["0.34.0"]
+  #   plugin: { runtime: d3 }
+  # - name: d3-tile                # raster/vector map tiling
+  #   versions: ["1.0.0"]
+  #   plugin: { runtime: d3 }
+  # - name: d3-force-boundary
+  #   versions: ["0.0.3"]
+  #   plugin: { runtime: d3 }
+  # - name: d3-legend
+  #   versions: ["1.0.0"]
+  #   plugin: { runtime: d3 }
+  # - name: d3-graphviz            # Graphviz DOT rendering — also pulls in @hpcc-js/wasm (large)
+  #   versions: ["5.6.0"]
+  #   plugin: { runtime: d3 }
+  # - name: topojson-client        # TopoJSON -> GeoJSON (already archived as a d3 transitive dep)
+  #   versions: ["3.1.0"]
+  #   plugin: { runtime: d3 }
+
+  # --- leaflet plugins ---
+  - name: leaflet.markercluster
+    versions: ["1.5.3"]
+    screenshots:
+      - url: https://raw.githubusercontent.com/Leaflet/Leaflet.markercluster/master/example/map.png
+        caption: Markers grouped into numbered clusters
+    tags: ["leaflet", "leaflet plugin", "map", "marker cluster", "clustering", "markers", "geospatial"]
+    plugin:
+      runtime: leaflet
+      css: ["dist/MarkerCluster.css", "dist/MarkerCluster.Default.css"]
+  - name: leaflet.heat
+    versions: ["0.2.0"]
+    tags: ["leaflet", "leaflet plugin", "map", "heatmap", "heat map", "density", "geospatial"]
+    plugin:
+      runtime: leaflet
+      umd: dist/leaflet-heat.js
+  - name: leaflet-draw
+    versions: ["1.0.4"]
+    tags: ["leaflet", "leaflet plugin", "map", "draw", "drawing", "edit", "shapes", "geospatial"]
+    plugin:
+      runtime: leaflet
+      css: ["dist/leaflet.draw.css"]
+      umd: dist/leaflet.draw.js
+  # leaflet plugins available — uncomment to add:
+  # - name: leaflet-routing-machine
+  #   versions: ["3.2.12"]
+  #   plugin: { runtime: leaflet, css: ["dist/leaflet-routing-machine.css"] }
+  # - name: leaflet-geosearch
+  #   versions: ["4.4.0"]
+  #   plugin: { runtime: leaflet }
+  # - name: leaflet-providers      # basemap tile-provider presets
+  #   versions: ["3.0.0"]
+  #   plugin: { runtime: leaflet }
+  # - name: leaflet.fullscreen
+  #   versions: ["5.3.3"]
+  #   plugin: { runtime: leaflet }
+  # - name: leaflet-control-geocoder
+  #   versions: ["3.3.1"]
+  #   plugin: { runtime: leaflet }
+  # - name: leaflet.markercluster.layersupport   # plugin-requires-plugin example
+  #   versions: ["2.0.1"]
+  #   plugin: { runtime: leaflet, requires: ["leaflet.markercluster"] }
+
+  # --- chart.js plugins ---
+  - name: chartjs-plugin-datalabels
+    versions: ["2.2.0"]
+    screenshots:
+      - url: https://raw.githubusercontent.com/chartjs/chartjs-plugin-datalabels/master/docs/assets/align.png
+        caption: Value labels aligned on chart data points
+      - url: https://raw.githubusercontent.com/chartjs/chartjs-plugin-datalabels/master/docs/assets/anchor.png
+        caption: Data labels anchored to bars and points
+    tags: ["chart.js", "chartjs plugin", "chart", "data labels", "labels", "dataviz"]
+    plugin:
+      runtime: chart.js
+  - name: chartjs-plugin-annotation
+    versions: ["3.1.0"]
+    screenshots:
+      - url: https://raw.githubusercontent.com/chartjs/chartjs-plugin-annotation/master/docs/guide/banner.png
+        caption: Annotation lines and boxes overlaid on a chart
+    tags: ["chart.js", "chartjs plugin", "chart", "annotation", "annotations", "lines", "boxes", "dataviz"]
+    plugin:
+      runtime: chart.js
+  - name: chartjs-plugin-zoom
+    versions: ["2.2.0"]
+    screenshots:
+      - url: https://raw.githubusercontent.com/chartjs/chartjs-plugin-zoom/master/test/fixtures/zoom/drag.png
+        caption: Drag-to-zoom selection box over a line chart
+    tags: ["chart.js", "chartjs plugin", "chart", "zoom", "pan", "interaction", "dataviz"]
+    plugin:
+      runtime: chart.js
+  # chart.js plugins available — uncomment to add:
+  # - name: chartjs-adapter-date-fns   # time-scale adapter; pulls in date-fns
+  #   versions: ["3.0.0"]
+  #   plugin: { runtime: chart.js }
+  # - name: chartjs-chart-matrix       # matrix / heatmap chart type
+  #   versions: ["3.0.5"]
+  #   plugin: { runtime: chart.js }
+  # - name: chartjs-chart-financial    # candlestick / OHLC chart type
+  #   versions: ["0.2.1"]
+  #   plugin: { runtime: chart.js }
+  # - name: chartjs-plugin-crosshair
+  #   versions: ["2.0.0"]
+  #   plugin: { runtime: chart.js }
+
+  # --- cytoscape plugins ---
+  - name: cytoscape-dagre
+    versions: ["4.0.0"]
+    tags: ["cytoscape", "cytoscape plugin", "graph", "layout", "dagre", "hierarchical", "dag", "directed"]
+    plugin:
+      runtime: cytoscape       # dagre is pulled in automatically as a dependency
+  # cytoscape plugins available — uncomment to add:
+  # - name: cytoscape-cola             # force-directed (WebCola) layout
+  #   versions: ["2.5.1"]
+  #   plugin: { runtime: cytoscape }
+  # - name: cytoscape-popper           # tooltip/overlay anchoring; pulls in @popperjs/core
+  #   versions: ["4.0.1"]
+  #   plugin: { runtime: cytoscape }
+  # - name: cytoscape-cise             # circular layout
+  #   versions: ["2.0.1"]
+  #   plugin: { runtime: cytoscape }
+  # - name: cytoscape-expand-collapse
+  #   versions: ["4.1.1"]
+  #   plugin: { runtime: cytoscape }
+  # - name: cytoscape-node-html-label
+  #   versions: ["1.2.2"]
+  #   plugin: { runtime: cytoscape }
+
+  # --- codemirror plugins (language/editor extensions) ---
+  # lang-markdown -> lang-html -> {lang-css, lang-javascript}: a real requires chain.
+  - name: "@codemirror/lang-css"
+    versions: ["6.3.1"]
+    tags: ["code editor", "codemirror", "css", "syntax highlighting", "language"]
+    plugin:
+      runtime: codemirror
+  - name: "@codemirror/lang-html"
+    versions: ["6.4.11"]
+    tags: ["code editor", "codemirror", "html", "syntax highlighting", "language"]
+    plugin:
+      runtime: codemirror
+      requires: ["@codemirror/lang-css", "@codemirror/lang-javascript"]
+  - name: "@codemirror/lang-markdown"
+    versions: ["6.5.1"]
+    tags: ["code editor", "codemirror", "markdown", "syntax highlighting", "language"]
+    plugin:
+      runtime: codemirror
+      requires: ["@codemirror/lang-html"]
+  # codemirror plugins available — uncomment to add:
+  # - name: "@codemirror/lang-json"
+  #   versions: ["6.0.2"]
+  #   plugin: { runtime: codemirror }
+  # - name: "@codemirror/lang-sql"
+  #   versions: ["6.10.0"]
+  #   plugin: { runtime: codemirror }
+  # - name: "@codemirror/autocomplete"
+  #   versions: ["6.20.3"]
+  #   plugin: { runtime: codemirror }
+  # - name: "@codemirror/search"
+  #   versions: ["6.7.1"]
+  #   plugin: { runtime: codemirror }
+  # - name: "@codemirror/lint"
+  #   versions: ["6.9.7"]
+  #   plugin: { runtime: codemirror }
+  # - name: "@replit/codemirror-vim"    # Vim keybindings
+  #   versions: ["6.3.0"]
+  #   plugin: { runtime: codemirror }
+
+  # --- maplibre-gl plugins (available — uncomment to add) ---
+  # - name: "@maplibre/maplibre-gl-geocoder"
+  #   versions: ["1.9.4"]
+  #   plugin: { runtime: maplibre-gl }
+  # - name: "@watergis/maplibre-gl-export"   # export map as PNG/PDF/SVG
+  #   versions: ["4.1.2"]
+  #   plugin: { runtime: maplibre-gl }
 
   # --- Server/edge-side (not browser CDN targets) — uncomment to archive anyway ---
   # - name: drizzle-orm

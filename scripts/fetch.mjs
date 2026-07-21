@@ -34,6 +34,12 @@ const MANIFEST = path.join(ROOT, 'libraries.yaml');
 const LOCKFILE = path.join(ROOT, 'libraries.lock.json');
 const SRV = path.join(ROOT, 'srv');
 const NPM_DIR = path.join(SRV, 'npm');
+const MEDIA_DIR = path.join(SRV, 'media');
+// Cap per-screenshot download size so a stray large asset can't bloat the image.
+const MAX_IMG_BYTES = Number(process.env.MAX_IMG_BYTES || 5_000_000);
+// Descriptive User-Agent for screenshot downloads. Some hosts (e.g. Wikimedia) refuse or
+// throttle requests without one; a blank/default UA gets 403/429.
+const IMG_UA = process.env.IMG_UA || 'js-frontend-cdn/1.0 (offline library CDN build)';
 const REGISTRY = process.env.NPM_REGISTRY || 'https://registry.npmjs.org';
 const UPDATE = process.argv.includes('--update');
 const DOWNLOAD_CONCURRENCY = Number(process.env.DOWNLOAD_CONCURRENCY || 8);
@@ -192,6 +198,79 @@ async function pruneToDist(dest) {
   }
 }
 
+// ---- Screenshots ----------------------------------------------------------------
+// Libraries can declare `screenshots` in the manifest (URLs to images on the project's
+// site/repo showcasing the rendered component). The running server is offline, so we
+// download them here (network stage) and archive them under srv/media/{slug}/, then
+// record a name -> [{src, caption, alt}] map in srv/media/media.json for the catalog.
+// Best-effort: an unreachable/oversized/non-image URL is warned and skipped, never fatal.
+const IMG_EXT = {
+  'image/png': '.png', 'image/jpeg': '.jpg', 'image/webp': '.webp',
+  'image/gif': '.gif', 'image/svg+xml': '.svg',
+};
+function mediaSlug(name) { return name.replace(/[^\w.-]+/g, '_').replace(/^_+|_+$/g, ''); }
+function extFromUrl(u) {
+  const m = u.split(/[?#]/)[0].match(/\.(png|jpe?g|webp|gif|svg)$/i);
+  return m ? '.' + m[1].toLowerCase().replace('jpeg', 'jpg') : null;
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Fetch an image with a descriptive UA, retrying with backoff on a transient throttle
+// (429) / unavailable (503) — some hosts (e.g. Wikimedia) throttle bursts. Honors a
+// numeric Retry-After when present.
+async function fetchImage(url) {
+  const opts = { redirect: 'follow', headers: { 'User-Agent': IMG_UA, Accept: 'image/*' } };
+  const backoff = [1000, 2500, 5000, 9000];
+  let res;
+  for (let attempt = 0; ; attempt++) {
+    res = await fetch(url, opts);
+    if ((res.status !== 429 && res.status !== 503) || attempt >= backoff.length) return res;
+    const ra = Number(res.headers.get('retry-after'));
+    await sleep(Number.isFinite(ra) && ra > 0 ? Math.min(ra * 1000, 15000) : backoff[attempt]);
+  }
+}
+
+async function downloadScreenshots(libs) {
+  await fs.rm(MEDIA_DIR, { recursive: true, force: true });
+  const withShots = libs.filter((l) => Array.isArray(l.screenshots) && l.screenshots.length);
+  if (!withShots.length) return {};
+  log(`fetching screenshots for ${withShots.length} librar${withShots.length === 1 ? 'y' : 'ies'}…`);
+  const media = {};
+  for (const lib of withShots) {
+    const slug = mediaSlug(lib.name);
+    const dir = path.join(MEDIA_DIR, slug);
+    const recs = [];
+    for (const raw of lib.screenshots) {
+      const entry = typeof raw === 'string' ? { url: raw } : (raw || {});
+      const url = entry.url || entry.src;
+      if (!url || !/^https?:/i.test(url)) { warn(`screenshot for ${lib.name}: missing/invalid url — skipped`); continue; }
+      try {
+        await sleep(300);                       // be polite — avoid tripping host rate limits
+        const res = await fetchImage(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const ct = (res.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+        if (ct && !ct.startsWith('image/')) throw new Error(`not an image (${ct})`);
+        const buf = Buffer.from(await res.arrayBuffer());
+        if (buf.length > MAX_IMG_BYTES) throw new Error(`too large (${buf.length} bytes > ${MAX_IMG_BYTES})`);
+        const ext = IMG_EXT[ct] || extFromUrl(url) || '.png';
+        await fs.mkdir(dir, { recursive: true });
+        const file = `${recs.length}${ext}`;
+        await fs.writeFile(path.join(dir, file), buf);
+        recs.push({
+          src: `/media/${slug}/${file}`,
+          caption: entry.caption || entry.alt || '',
+          alt: entry.alt || entry.caption || `${lib.name} screenshot`,
+        });
+      } catch (e) { warn(`screenshot for ${lib.name} (${url}): ${e.message || e} — skipped`); }
+    }
+    if (recs.length) media[lib.name] = recs;
+  }
+  await fs.mkdir(MEDIA_DIR, { recursive: true });
+  await fs.writeFile(path.join(MEDIA_DIR, 'media.json'), JSON.stringify(media, null, 2) + '\n');
+  const n = Object.values(media).reduce((a, r) => a + r.length, 0);
+  log(`screenshots: ${n} image(s) archived under /media`);
+  return media;
+}
+
 // Run async tasks with a fixed concurrency limit.
 async function pool(items, limit, worker) {
   let i = 0, done = 0;
@@ -214,6 +293,23 @@ async function writeLatestAlias(name, versions) {
   await fs.mkdir(path.dirname(aliasPath), { recursive: true });
   await fs.symlink(`${baseName(name)}@${newest}`, aliasPath, 'dir');
   log(`alias ${name}@latest -> ${name}@${newest}`);
+}
+
+// Record each root's latest published version + its publish date, as of build time.
+// Purely INFORMATIONAL — the newer package is not downloaded or archived — so a CDN
+// consumer can see the pinned version is behind and ask the admin to re-pin + rebuild.
+// Best-effort: a registry hiccup just omits the info; it never fails the build.
+async function collectLatest(rootNames) {
+  const byName = {};
+  await Promise.all([...rootNames].map(async (name) => {
+    try {
+      const pack = await getPackument(name);              // cached; reused from resolution
+      const version = pack['dist-tags'] && pack['dist-tags'].latest;
+      if (!version) return;
+      byName[name] = { version, date: (pack.time && pack.time[version]) || null };
+    } catch (e) { warn(`latest-version check failed for ${name}: ${e.message || e}`); }
+  }));
+  return byName;
 }
 
 async function main() {
@@ -272,7 +368,19 @@ async function main() {
   await fs.writeFile(LOCKFILE, JSON.stringify(lock, null, 2) + '\n');
   log(`wrote lockfile: ${roots.length} roots / ${Object.keys(lockPackages).length} packages`);
 
-  await buildCatalog({ srvDir: SRV, lock });
+  // Informational "latest on npm" per root, captured now (build time).
+  const rootNames = new Set(roots.map((k) => k.slice(0, k.lastIndexOf('@'))));
+  log(`checking latest published version for ${rootNames.size} roots…`);
+  const latest = {
+    checkedAt: process.env.BUILD_TIMESTAMP || process.env.SCAN_TIMESTAMP || new Date().toISOString(),
+    byName: await collectLatest(rootNames),
+  };
+  log(`latest-version info captured for ${Object.keys(latest.byName).length}/${rootNames.size} roots`);
+
+  // Screenshots: download + archive under /media (best-effort), for the catalog + UI.
+  const media = await downloadScreenshots(libs);
+
+  await buildCatalog({ srvDir: SRV, lock, latest, media });
   log('done.');
 }
 

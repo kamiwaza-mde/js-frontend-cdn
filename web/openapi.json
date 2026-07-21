@@ -1,0 +1,277 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Offline JS CDN",
+    "version": "1.0.0",
+    "description": "HTTP API of a self-hosted, offline pseudo-CDN for frontend JavaScript/CSS libraries. Serves the exact files each library publishes to npm (plus their full runtime dependency closure) at stable, unpkg-style URLs, with a machine-readable catalog, per-file Subresource Integrity (SRI) hashes, on-demand minification, ESM import maps, and build-time SBOM + vulnerability scan results. The running server makes no outbound network calls.\n\nAll paths are relative to the host that served this document (see `servers`). If a canonical public origin is configured, GET /config.json returns it as `publicOrigin`."
+  },
+  "servers": [
+    { "url": "/", "description": "The CDN host that served this spec (all endpoints are relative to it)." }
+  ],
+  "tags": [
+    { "name": "discovery", "description": "Catalog and runtime configuration" },
+    { "name": "files", "description": "Archived library files" },
+    { "name": "security", "description": "SBOM and vulnerability scan results" },
+    { "name": "agent", "description": "AI-agent resources (skill, this spec, docs)" }
+  ],
+  "paths": {
+    "/config.json": {
+      "get": {
+        "tags": ["discovery"],
+        "operationId": "getConfig",
+        "summary": "Runtime UI/config",
+        "description": "Returns the canonical public origin the CDN advertises, when configured. Use it to build absolute links; when empty, treat the origin you fetched from as the base.",
+        "responses": {
+          "200": {
+            "description": "Config object",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": { "publicOrigin": { "type": "string", "description": "Canonical origin, e.g. https://cdn.example.com, or empty string." } }
+                },
+                "example": { "publicOrigin": "" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/catalog/index.json": {
+      "get": {
+        "tags": ["discovery"],
+        "operationId": "getCatalog",
+        "summary": "Machine-readable catalog of every archived library",
+        "description": "The single source of truth. Lists every archived library (roots you pinned + their pulled-in dependency closure), each version's publish date, detected UMD/ESM/CSS entry points with per-file SRI hashes, license, README pointer, import-map URL, and (when scanned) a per-version `security` block. Also carries an aggregate `security` summary and an informational `latest`-on-npm hint per root.",
+        "responses": {
+          "200": {
+            "description": "Catalog",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Catalog" } } }
+          }
+        }
+      }
+    },
+    "/npm/{package}/{file}": {
+      "get": {
+        "tags": ["files"],
+        "operationId": "getFile",
+        "summary": "Fetch a file from an archived package",
+        "description": "Returns any file the package ships, at the same layout as unpkg/jsDelivr. `package` is `name@version` (scoped names include a slash, e.g. `@scope/name@1.2.3`); `version` may be `latest` (an alias to the newest pinned version). Both `package` and `file` may contain slashes.\n\nQuery flags: `?min` (or `?minify`) minifies JS/CSS on the fly (cached); `?sri` returns the file's Subresource Integrity hash as JSON instead of the file (combine `?min&sri` for the minified variant's hash).",
+        "parameters": [
+          { "name": "package", "in": "path", "required": true, "schema": { "type": "string" }, "description": "Package spec `name@version`, e.g. `leaflet@1.9.4` or `@codemirror/state@6.7.1`. `latest` is accepted as the version.", "example": "leaflet@1.9.4" },
+          { "name": "file", "in": "path", "required": true, "schema": { "type": "string" }, "description": "File path within the package (may contain slashes).", "example": "dist/leaflet.js" },
+          { "name": "min", "in": "query", "required": false, "schema": { "type": "boolean" }, "description": "Minify JS/CSS on the fly (esbuild, cached). Ignored for non-JS/CSS." },
+          { "name": "sri", "in": "query", "required": false, "schema": { "type": "boolean" }, "description": "Return the file's SRI hash as JSON instead of the file bytes." }
+        ],
+        "responses": {
+          "200": {
+            "description": "The file bytes, or (with `?sri`) an SRI descriptor.",
+            "headers": {
+              "X-Minified": { "schema": { "type": "string" }, "description": "'1' when the minified variant was served (with ?min)." },
+              "X-Original-Bytes": { "schema": { "type": "integer" } },
+              "X-Minified-Bytes": { "schema": { "type": "integer" } }
+            },
+            "content": {
+              "application/javascript": { "schema": { "type": "string" } },
+              "text/css": { "schema": { "type": "string" } },
+              "application/octet-stream": { "schema": { "type": "string", "format": "binary" } },
+              "application/json": { "schema": { "$ref": "#/components/schemas/SriResponse" }, "example": { "file": "/npm/leaflet@1.9.4/dist/leaflet.js", "minified": false, "algorithm": "sha384", "bytes": 147552, "integrity": "sha384-…" } }
+            }
+          },
+          "404": { "description": "No such package/version/file." }
+        }
+      }
+    },
+    "/npm/{package}/": {
+      "get": {
+        "tags": ["files"],
+        "operationId": "listPackageDir",
+        "summary": "List a package directory",
+        "description": "With `?json`, returns a JSON directory listing (used by the in-app file browser); otherwise returns an HTML index. Append a subdirectory to browse deeper.",
+        "parameters": [
+          { "name": "package", "in": "path", "required": true, "schema": { "type": "string" }, "example": "leaflet@1.9.4" },
+          { "name": "json", "in": "query", "required": false, "schema": { "type": "boolean" }, "description": "Return a JSON listing instead of HTML." }
+        ],
+        "responses": {
+          "200": {
+            "description": "Directory listing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "path": { "type": "string" },
+                    "entries": { "type": "array", "items": { "type": "object", "properties": { "name": { "type": "string" }, "dir": { "type": "boolean" }, "size": { "type": "integer" } } } }
+                  }
+                }
+              },
+              "text/html": { "schema": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "/npm/{package}/importmap.json": {
+      "get": {
+        "tags": ["files"],
+        "operationId": "getImportMap",
+        "summary": "ESM import map for a root library",
+        "description": "A ready-made import map (with `scopes` for diamond version conflicts) that resolves the library and its entire transitive ESM dependency closure from this archive. Paste its contents into a `<script type=\"importmap\">`. Present only for root libraries. Plugins may also expose `importmap.combined.json` covering the plugin + its runtime.",
+        "parameters": [
+          { "name": "package", "in": "path", "required": true, "schema": { "type": "string" }, "example": "@codemirror/lang-javascript@6.2.2" }
+        ],
+        "responses": {
+          "200": { "description": "Import map", "content": { "application/json": { "schema": { "type": "object", "properties": { "imports": { "type": "object", "additionalProperties": { "type": "string" } }, "scopes": { "type": "object" } } } } } }
+        }
+      }
+    },
+    "/security/scan-meta.json": {
+      "get": {
+        "tags": ["security"],
+        "operationId": "getScanMeta",
+        "summary": "Scan metadata (when, tool, totals)",
+        "description": "Whether a vulnerability scan ran, when (`scannedAt`), with which tool version, and severity totals. `scanned=false` means the SBOM is hosted but packages were not scanned (never a false all-clear).",
+        "responses": { "200": { "description": "Scan metadata", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ScanMeta" } } } } }
+      }
+    },
+    "/security/report.json": {
+      "get": {
+        "tags": ["security"],
+        "operationId": "getSecurityReport",
+        "summary": "Full advisory records keyed by name@version",
+        "responses": { "200": { "description": "Findings", "content": { "application/json": { "schema": { "type": "object" } } } } }
+      }
+    },
+    "/security/sbom-closure.cdx.json": {
+      "get": {
+        "tags": ["security"],
+        "operationId": "getSbom",
+        "summary": "CycloneDX SBOM of the served closure",
+        "description": "A standard CycloneDX 1.5 SBOM (one component per archived package, carrying its SRI). Feed it to your own Trivy/Grype/OSV for a fresh scan against a newer advisory DB.",
+        "responses": { "200": { "description": "CycloneDX SBOM", "content": { "application/json": { "schema": { "type": "object" } } } } }
+      }
+    },
+    "/openapi.json": {
+      "get": { "tags": ["agent"], "operationId": "getOpenApi", "summary": "This OpenAPI document", "responses": { "200": { "description": "OpenAPI spec", "content": { "application/json": { "schema": { "type": "object" } } } } } }
+    },
+    "/skill/SKILL.md": {
+      "get": { "tags": ["agent"], "operationId": "getSkill", "summary": "Agent Skill (SKILL.md)", "description": "A ready-to-install Agent Skill teaching an AI agent how to use this CDN.", "responses": { "200": { "description": "SKILL.md", "content": { "text/plain": { "schema": { "type": "string" } } } } } }
+    },
+    "/AI.md": {
+      "get": { "tags": ["agent"], "operationId": "getAiGuide", "summary": "How to use this CDN from an AI agent", "responses": { "200": { "description": "Markdown guide", "content": { "text/plain": { "schema": { "type": "string" } } } } } }
+    },
+    "/USAGE.md": {
+      "get": { "tags": ["agent"], "operationId": "getUsage", "summary": "How consuming apps pull files (markdown)", "responses": { "200": { "description": "Markdown guide", "content": { "text/plain": { "schema": { "type": "string" } } } } } }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Catalog": {
+        "type": "object",
+        "properties": {
+          "generatedAt": { "type": ["string", "null"] },
+          "latestCheckedAt": { "type": ["string", "null"], "description": "When roots were last compared against npm (build time)." },
+          "rootCount": { "type": "integer" },
+          "libraryCount": { "type": "integer" },
+          "packageCount": { "type": "integer" },
+          "urlScheme": { "type": "string", "example": "/npm/{name}@{version}/{path}" },
+          "security": { "$ref": "#/components/schemas/CatalogSecurity" },
+          "libraries": { "type": "array", "items": { "$ref": "#/components/schemas/Library" } }
+        }
+      },
+      "Library": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "root": { "type": "boolean", "description": "true = a library you pinned; false = pulled in to complete the closure." },
+          "description": { "type": "string" },
+          "summary": { "type": "string", "description": "README-derived prose fallback." },
+          "keywords": { "type": "array", "items": { "type": "string" } },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "license": { "type": "string", "description": "SPDX-ish license string." },
+          "homepage": { "type": "string" },
+          "plugin": { "type": ["object", "null"], "description": "Set when the library is a plugin needing a runtime; carries runtime/requires/css and a combined import-map URL." },
+          "related": { "type": "array", "items": { "type": "object" } },
+          "screenshots": { "type": "array", "description": "Archived screenshots of the rendered component (served locally under /media).", "items": { "type": "object", "properties": { "src": { "type": "string" }, "caption": { "type": "string" }, "alt": { "type": "string" } } } },
+          "latest": { "type": "object", "description": "Informational newest-on-npm hint (roots only). The newer package is NOT hosted.", "properties": { "version": { "type": "string" }, "date": { "type": ["string", "null"] } } },
+          "archivedLatest": { "type": "string" },
+          "updateAvailable": { "type": "boolean" },
+          "versions": { "type": "array", "items": { "$ref": "#/components/schemas/Version" } }
+        }
+      },
+      "Version": {
+        "type": "object",
+        "properties": {
+          "version": { "type": "string" },
+          "publishDate": { "type": ["string", "null"] },
+          "tarballIntegrity": { "type": ["string", "null"], "description": "SRI of the whole npm .tgz — provenance only, NOT a per-file SRI." },
+          "fileCount": { "type": "integer" },
+          "base": { "type": "string", "description": "URL prefix for this version's files, e.g. /npm/leaflet@1.9.4/." },
+          "readme": { "type": ["string", "null"] },
+          "importMap": { "type": "string", "description": "Import-map URL (root libraries only)." },
+          "entryPoints": { "$ref": "#/components/schemas/EntryPoints" },
+          "security": { "$ref": "#/components/schemas/VersionSecurity" }
+        }
+      },
+      "EntryPoints": {
+        "type": "object",
+        "description": "Detected entry points and their per-file SRI hashes (paste *Sri into <script integrity=…>).",
+        "properties": {
+          "umd": { "type": ["string", "null"], "description": "Browser <script> build path." },
+          "umdGlobal": { "type": ["string", "null"], "description": "window global exposed by the UMD build, when known." },
+          "umdMinified": { "type": "boolean" },
+          "umdSri": { "type": ["string", "null"] },
+          "esm": { "type": ["string", "null"] },
+          "esmMinified": { "type": "boolean" },
+          "esmSri": { "type": ["string", "null"] },
+          "css": { "type": ["string", "null"] },
+          "cssMinified": { "type": "boolean" },
+          "cssSri": { "type": ["string", "null"] },
+          "unresolvedBareImports": { "type": "array", "items": { "type": "string" }, "description": "ESM deps not in this archive (normally empty)." }
+        }
+      },
+      "VersionSecurity": {
+        "type": "object",
+        "description": "Present only when a scan ran. worst='none' means scanned-clean.",
+        "properties": {
+          "worst": { "type": "string", "enum": ["none", "low", "medium", "high", "critical", "unknown"] },
+          "counts": { "type": "object", "additionalProperties": { "type": "integer" } },
+          "advisories": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" }, "severity": { "type": "string" }, "fixedVersion": { "type": ["string", "null"] }, "summary": { "type": "string" }, "source": { "type": "string" } } } }
+        }
+      },
+      "CatalogSecurity": {
+        "type": "object",
+        "properties": {
+          "scanned": { "type": "boolean" },
+          "scannedAt": { "type": ["string", "null"] },
+          "totals": { "type": "object", "additionalProperties": { "type": "integer" } },
+          "vulnerablePackages": { "type": "integer" },
+          "reportUrl": { "type": "string" },
+          "sbomUrl": { "type": "string" },
+          "metaUrl": { "type": "string" }
+        }
+      },
+      "ScanMeta": {
+        "type": "object",
+        "properties": {
+          "scanned": { "type": "boolean" },
+          "scannedAt": { "type": ["string", "null"] },
+          "tools": { "type": "object" },
+          "totals": { "type": "object", "additionalProperties": { "type": "integer" } },
+          "vulnerablePackages": { "type": "integer" },
+          "note": { "type": "string" }
+        }
+      },
+      "SriResponse": {
+        "type": "object",
+        "properties": {
+          "file": { "type": "string" },
+          "minified": { "type": "boolean" },
+          "algorithm": { "type": "string", "example": "sha384" },
+          "bytes": { "type": "integer" },
+          "integrity": { "type": "string", "example": "sha384-…" }
+        }
+      }
+    }
+  }
+}

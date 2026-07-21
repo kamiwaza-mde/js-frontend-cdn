@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node --check scripts/build-catalog.mjs)",
+      "Bash(node --check scripts/fetch.mjs)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "Bash(curl -s -A 'js-frontend-cdn/1.0' 'https://api.github.com/repos/vasturiano/react-force-graph/contents/example')",
+      "Bash(curl -sL -A 'js-frontend-cdn/1.0' 'https://raw.githubusercontent.com/vasturiano/react-force-graph/master/README.md')",
+      "Bash(gh api *)",
+      "Bash(curl -sL -A 'js-frontend-cdn/1.0 \\(offline library CDN build\\)' 'https://raw.githubusercontent.com/Hopding/pdf-lib/master/README.md')",
+      "Bash(curl -sL -A 'js-frontend-cdn/1.0 \\(offline library CDN build\\)' 'https://raw.githubusercontent.com/wojtekmaj/react-pdf/main/README.md')",
+      "Bash(curl -sL -A 'x' -o /dev/null -w '%{http_code}\\\\n' 'https://raw.githubusercontent.com/wojtekmaj/react-pdf/main/sample.png')",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(curl -sL -A 'js-frontend-cdn/1.0 \\(offline library CDN build\\)' -o /dev/null -w '%{http_code} %{content_type} %{size_download}\\\\n' 'https://raw.githubusercontent.com/cldougl/plot_images/add_r_img/plotly_2017.png')",
+      "Bash(curl -s -A 'js-frontend-cdn/1.0' 'https://commons.wikimedia.org/w/api.php?action=query&titles=File:D3%20Example%20Data-binding.svg&prop=imageinfo&iiprop=url|size|mime&format=json')",
+      "Bash(curl -s -A 'js-frontend-cdn/1.0' 'https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=d3.js%20visualization&srnamespace=6&srlimit=20&format=json')"
+    ]
+  }
+}

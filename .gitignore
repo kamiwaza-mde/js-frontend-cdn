@@ -11,6 +11,13 @@ min-cache/
 # Docker image export tarballs
 *.tar
 
+# TLS material — never commit private keys or certs
+*.pem
+*.key
+*.crt
+*.cer
+certs/
+
 # OS / editor cruft
 .DS_Store
 *.log

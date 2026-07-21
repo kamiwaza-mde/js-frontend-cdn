@@ -44,17 +44,29 @@ Each version record includes:
 {
   "version": "1.9.4",
   "publishDate": "2023-05-18T...",
-  "integrity": "sha512-...",          // for <script integrity=...> / SRI
+  "tarballIntegrity": "sha512-...",   // hash of the whole npm .tgz — provenance only,
+                                       // NOT usable as a per-file <script integrity=...>
   "fileCount": 42,
   "base": "/npm/leaflet@1.9.4/",
   "entryPoints": {
     "umd": "dist/leaflet.js",         // browser <script> build (if published)
     "umdGlobal": null,                 // exposed window global, when known
+    "umdSri": "sha384-...",            // per-file SRI for the UMD build (paste into integrity=)
     "esm": "dist/leaflet-src.esm.js", // ESM entry (if published)
+    "esmSri": "sha384-...",            // per-file SRI for the ESM build
+    "css": "dist/leaflet.css",        // stylesheet entry (if published)
+    "cssSri": "sha384-...",            // per-file SRI for the stylesheet
     "unresolvedBareImports": []        // ESM deps NOT in this archive (see caveat)
   }
 }
 ```
+
+> **`tarballIntegrity` vs. `*Sri`.** `tarballIntegrity` hashes the entire published npm
+> tarball; it proves the archived package is the authentic npm release (verified at build
+> time) but it is **not** the hash of any single served file, so it cannot go in a
+> `<script integrity>` attribute. The `entryPoints.*Sri` values **are** per-file hashes —
+> those are what you pin. For any other file, or for the minified (`?min`) variant, ask
+> the server (see *Subresource Integrity* below).
 
 A build script can resolve paths dynamically instead of hard-coding them:
 
@@ -85,12 +97,18 @@ wget      http://HOST:PORT/npm/leaflet@1.9.4/dist/leaflet.css
 </script>
 ```
 
-Optionally verify integrity using the hash from the catalog:
+Pin the file with Subresource Integrity so the browser refuses to run it if the bytes
+don't match. Use the per-file `entryPoints.umdSri` / `cssSri` from the catalog (the web
+UI's copy-paste snippet includes it automatically):
 
 ```html
 <script src="http://HOST:PORT/npm/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha512-..." crossorigin="anonymous"></script>
+        integrity="sha384-..." crossorigin="anonymous"></script>
 ```
+
+> Use the `*Sri` field, **not** `tarballIntegrity` — the latter hashes the whole package
+> archive, not this file, so the browser would reject it. See *Subresource Integrity*
+> below for other files and the `?min` variant.
 
 ### 3. Plain HTML page — ESM via import map (transitive deps resolved)
 
@@ -152,6 +170,53 @@ The catalog shows a **minified / not-minified** badge per build, and a **minify 
 any build that isn't already minified. Minification is per-file (it does not bundle in a
 file's imported dependencies), so for a single self-contained payload prefer the package's
 own UMD build or an import map covering the closure.
+
+---
+
+## Subresource Integrity (SRI)
+
+[SRI](https://developer.mozilla.org/docs/Web/Security/Subresource_Integrity) lets the
+browser verify a file's exact contents and refuse to run it if the bytes don't match the
+hash you pinned — protection against a tampered or swapped file. You supply the hash via
+the `integrity` attribute on a `<script>` or `<link>` tag.
+
+There are **two** ways to get a hash here:
+
+**1. Baked into the catalog (entry points).** Each version's `entryPoints` carries a
+per-file `umdSri` / `esmSri` / `cssSri` (SHA-384). The web UI's copy-paste `<script>`
+snippet already includes `integrity="…" crossorigin="anonymous"`; the entry-point table
+also has a **SRI ⧉** button to copy just the hash.
+
+```bash
+curl -s http://HOST:PORT/catalog/index.json \
+  | jq -r '.libraries[] | select(.name=="leaflet") | .versions[-1].entryPoints.umdSri'
+# sha384-…
+```
+
+**2. On demand, for any file (`?sri`).** Append `?sri` to any file URL and the server
+returns its SRI as JSON — works for every archived file, not just detected entry points:
+
+```bash
+curl -s http://HOST:PORT/npm/leaflet@1.9.4/dist/leaflet.js?sri
+# {"file":"/npm/leaflet@1.9.4/dist/leaflet.js","minified":false,"algorithm":"sha384","bytes":147512,"integrity":"sha384-…"}
+```
+
+Combine it with `?min` to get the hash of the **minified** variant — the minified bytes
+differ from the original, so you must pin the hash of whatever you actually load:
+
+```bash
+curl -s "http://HOST:PORT/npm/leaflet@1.9.4/dist/leaflet-src.esm.js?min&sri" | jq -r .integrity
+```
+
+> **Provenance vs. per-file SRI.** The version record's `tarballIntegrity` hashes the whole
+> npm `.tgz` — it proves the package is the authentic npm publish (verified at build time)
+> but is **not** a valid `<script integrity>` for any single file. Always pin with a `*Sri`
+> value or a `?sri` response, never `tarballIntegrity`.
+
+> Import maps: the stable `<script type="importmap">` form does not carry integrity in a
+> cross-browser way, so the ESM snippets omit it. For ESM you can still pin by importing
+> the file URL directly with an `integrity`-bearing `<script type="module">` where your
+> target browsers support it, or rely on the immutable, offline origin.
 
 ---
 

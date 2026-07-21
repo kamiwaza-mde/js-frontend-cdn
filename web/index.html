@@ -18,11 +18,15 @@
 <body>
   <header>
     <div class="bar">
-      <div class="brand">
+      <div class="brand" id="brand" title="Back to intro" role="button" tabindex="0">
         <span class="logo">⬡</span>
         <div>
           <h1>Offline JS CDN</h1>
           <p class="tagline">Self-hosted, version-pinned library archive · <a href="/USAGE.md" data-md="/USAGE.md" data-title="How to pull files">how to pull files →</a></p>
+          <p class="brand-links">
+            <a href="/AI.md" data-md="/AI.md" data-title="Using this CDN from an AI agent" title="How AI agents use this CDN (Skill + guide)">♥ AI</a>
+            <a href="/openapi.json" target="_blank" rel="noopener" title="OpenAPI spec for this CDN">API</a>
+          </p>
         </div>
       </div>
       <div class="searchwrap">
@@ -30,12 +34,35 @@
         <input id="q" type="search" placeholder="Search libraries by name, description, keyword, version, or date…" autocomplete="off" autofocus />
         <kbd class="hint">/</kbd>
       </div>
-      <label class="toggle"><input type="checkbox" id="deps" /> include dependencies</label>
+      <!-- Security status indicator: colored dot (green/yellow/red/neutral) + label.
+           Hover/focus reveals counts, SBOM/report links, and click-to-filter chips. -->
+      <div class="secind" id="secind" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Security status" hidden>
+        <span class="sec-dot" id="sec-dot"></span>
+        <span class="sec-label" id="sec-label"></span>
+        <div class="secpop" id="secpop" role="dialog" aria-label="Security details"></div>
+      </div>
       <button id="theme" class="iconbtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">🌙</button>
     </div>
+    <!-- Filter row: scope toggle + license/security checkbox menus. -->
+    <div class="filterbar">
+      <label class="toggle"><input type="checkbox" id="deps" /> include dependencies</label>
+      <details class="filtermenu" id="license-menu">
+        <summary>License<span class="fcount" id="license-count" hidden></span></summary>
+        <div class="menu-panel" id="license-panel" aria-label="Filter by license"></div>
+      </details>
+      <details class="filtermenu" id="vuln-menu">
+        <summary>Security<span class="fcount" id="vuln-count" hidden></span></summary>
+        <div class="menu-panel" id="vuln-panel" aria-label="Filter by vulnerability severity">
+          <label><input type="checkbox" class="vuln-cb" value="critical" /> <span class="sevdot sev-critical">●</span> critical</label>
+          <label><input type="checkbox" class="vuln-cb" value="high" /> <span class="sevdot sev-high">●</span> high</label>
+          <label><input type="checkbox" class="vuln-cb" value="medium" /> <span class="sevdot sev-medium">●</span> medium</label>
+          <label><input type="checkbox" class="vuln-cb" value="low" /> <span class="sevdot sev-low">●</span> low</label>
+          <label><input type="checkbox" class="vuln-cb" value="clean" /> ✓ no known CVEs</label>
+        </div>
+      </details>
+      <button type="button" class="clearbtn" id="clear-filters" title="Clear the search and all filters" disabled>Clear</button>
+    </div>
   </header>
-
-  <div id="secbar" class="secbar" hidden></div>
 
   <div class="layout">
     <aside class="sidebar">
@@ -48,6 +75,17 @@
         <p>Select a library to see its versions, files, and copy-paste snippets.</p>
       </div>
     </main>
+  </div>
+  <div id="lightbox" class="lightbox" hidden>
+    <div class="lb-backdrop" data-lbclose></div>
+    <button class="lb-close" data-lbclose aria-label="Close">✕</button>
+    <button class="lb-nav lb-prev" data-lbprev aria-label="Previous image">‹</button>
+    <figure class="lb-figure">
+      <img id="lb-img" alt="" />
+      <figcaption id="lb-cap" class="lb-cap"></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" data-lbnext aria-label="Next image">›</button>
+    <div id="lb-count" class="lb-count" hidden></div>
   </div>
   <div id="modal" class="modal" hidden>
     <div class="modal-backdrop" data-close></div>

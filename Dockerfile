@@ -66,5 +66,12 @@ COPY scripts/server.mjs ./server.mjs
 COPY web/ /var/www/
 COPY --from=builder /build/srv/ /var/www/
 
-EXPOSE 80
+# 80 for plaintext; 443 for HTTPS when TLS_KEY/TLS_CERT are provided at runtime.
+# Certs are NOT baked into the image — mount them read-only and point env at the paths:
+#   docker run -d -p 443:443 \
+#     -e PUBLIC_ORIGIN=https://cdn.example.com \
+#     -e TLS_KEY=/certs/privkey.pem -e TLS_CERT=/certs/fullchain.pem \
+#     -e TLS_CA=/certs/chain.pem \
+#     -v /host/certs:/certs:ro js-cdn:1.0
+EXPOSE 80 443
 CMD ["node", "server.mjs"]
