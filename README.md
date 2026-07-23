@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/icon-512.png" alt="Offline JS CDN" width="120" height="120" />
+</p>
+
 # js-frontend-cdn
 
 A self-hosted, **offline pseudo-CDN** for frontend JavaScript libraries. It is a
