@@ -1,0 +1,2 @@
+# Persistent, URL-keyed screenshot cache read by scripts/fetch.mjs.
+# Files here survive rebuilds (srv/ does not). Safe to commit for offline builds.

@@ -1,0 +1,134 @@
+{
+  "https://quickchart.io/chart?width=600&height=360&c=%7Btype%3A%27line%27%2Cdata%3A%7Blabels%3A%5B%27Jan%27%2C%27Feb%27%2C%27Mar%27%2C%27Apr%27%2C%27May%27%2C%27Jun%27%5D%2Cdatasets%3A%5B%7Blabel%3A%27Users%27%2Cdata%3A%5B65%2C59%2C80%2C81%2C56%2C95%5D%2Cfill%3Afalse%7D%2C%7Blabel%3A%27Sessions%27%2Cdata%3A%5B28%2C48%2C40%2C65%2C72%2C88%5D%2Cfill%3Afalse%7D%5D%7D%7D": {
+    "file": "0f0312e69f5856d1b9ae4ae39ca06261862990db.png",
+    "ct": ""
+  },
+  "https://quickchart.io/chart?width=600&height=360&c=%7Btype%3A%27bar%27%2Cdata%3A%7Blabels%3A%5B%27North%27%2C%27South%27%2C%27East%27%2C%27West%27%2C%27Central%27%5D%2Cdatasets%3A%5B%7Blabel%3A%272024%27%2Cdata%3A%5B42%2C58%2C35%2C50%2C64%5D%7D%2C%7Blabel%3A%272025%27%2Cdata%3A%5B55%2C47%2C60%2C44%2C72%5D%7D%5D%7D%7D": {
+    "file": "ea34202033562bdb72f88bb9bc466a0f7b1fb389.png",
+    "ct": ""
+  },
+  "https://raw.githubusercontent.com/cldougl/plot_images/add_r_img/plotly_2017.png": {
+    "file": "3cdbb719f85ec15d463e0a35508dc7b09477c7b1.png",
+    "ct": ""
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/5/58/Network_graph_visualization_showing_images_and_users.png": {
+    "file": "93be8f499facebb04da0a5b17afa0a5d95045d52.png",
+    "ct": ""
+  },
+  "https://raw.githubusercontent.com/iVis-at-Bilkent/cytoscape.js-fcose/master/demo/demo.gif": {
+    "file": "f04ed639590e5f0276c2d9d49bafb7f59e0e6ceb.gif",
+    "ct": ""
+  },
+  "https://raw.githubusercontent.com/iVis-at-Bilkent/cytoscape.js-fcose/master/demo/incrementalConstraints.gif": {
+    "file": "2a2a35e5c4c043f6f478c6d0255a430c01c74cc1.gif",
+    "ct": ""
+  },
+  "https://raw.githubusercontent.com/visjs/vis-network/master/common-docs-files/img/network.png": {
+    "file": "57d77e8bae2936288db51f808e9153d29391af70.png",
+    "ct": ""
+  },
+  "https://reactflow.dev/img/featured/stripe.png": {
+    "file": "5095fd6ad664b3c187e1f39833d28ca2bb6960d8.png",
+    "ct": ""
+  },
+  "https://reactflow.dev/img/featured/typeform.png": {
+    "file": "e62cb6111b79d8356aa60c67205c107e38d85ea4.png",
+    "ct": ""
+  },
+  "https://reactflow.dev/img/featured/doubleloop.png": {
+    "file": "05cfacd6be9de9faa2c274d3ee8e7bc47501ed14.png",
+    "ct": ""
+  },
+  "https://vasturiano.github.io/react-force-graph/example/preview.png": {
+    "file": "2494035862079198cf5eb2b1dd498d283ce4a99b.png",
+    "ct": ""
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/e/e3/D3_force_directed_graph_with_magnetic_field.png": {
+    "file": "3f7d740eb98acc1df37a0ef29c22deb318fdd6aa.png",
+    "ct": ""
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/6/6b/DRR-web-map-Marica-RJ-20240207.png": {
+    "file": "6583c617a5f132731c1cafedb112d7e4699ba7b3.png",
+    "ct": ""
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/b/bb/GpsTrackKonstanzReichenauPhorLeaflet.png": {
+    "file": "0b795c21232c71fa0261a927f8d2620a36b8524e.png",
+    "ct": ""
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/3/3e/Leaflet_beige_screenshot.png": {
+    "file": "66bf54219f534e96a89ffb672c2db1481178d742.png",
+    "ct": ""
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/a/a8/Leaflet_example.png": {
+    "file": "16454612844a486694bb6407b8d12ad6a38901d4.png",
+    "ct": ""
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/8/8f/Leaflet_example_2.png": {
+    "file": "f8ef5a53cfe46153679b048969c5fc9398180ada.png",
+    "ct": ""
+  },
+  "https://maplibre.org/maplibre-gl-js/docs/assets/examples/display-a-map.png": {
+    "file": "e4fb97b903e8d9d553c9cfa16f50dee9b9895a07.png",
+    "ct": ""
+  },
+  "https://maplibre.org/maplibre-gl-js/docs/assets/examples/3d-terrain.png": {
+    "file": "dcd8720cfcbb21fe084ef3311d90ab8faed85024.png",
+    "ct": ""
+  },
+  "https://visgl.github.io/react-map-gl/images/examples/heatmap.jpg": {
+    "file": "8aebab5b85ec8b595b795d56494cdcf9eb7664af.jpg",
+    "ct": ""
+  },
+  "https://visgl.github.io/react-map-gl/images/examples/clusters.jpg": {
+    "file": "012141ad5c651993e59467b0e310921e8e2cfa69.jpg",
+    "ct": ""
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/3/32/CodeMirror_with_template_folding_and_line_numbering.jpg": {
+    "file": "6caee9934e3bd360196143147d7663966b7a9f8a.jpg",
+    "ct": ""
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/7/79/Pale_Moon_2017_wikieditor_codemirror_enabled.PNG": {
+    "file": "c7f28ca12c903fffe93103024fa1c688f08ff2df.png",
+    "ct": ""
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/8/85/PDF_js_Screenshot_in_Firefox_100.png": {
+    "file": "00fbe980c69f5571e0952b633d96a0b6d2e6dd91.png",
+    "ct": ""
+  },
+  "https://raw.githubusercontent.com/d3/d3-sankey/master/img/energy.png": {
+    "file": "f1132e3598a6cc0668ef0ecf559df21e799c4070.png",
+    "ct": ""
+  },
+  "https://www.jasondavies.com/wordcloud/amazing.png": {
+    "file": "c02ba4e74457cca446b42cbc241e4c9bdac02999.png",
+    "ct": ""
+  },
+  "https://raw.githubusercontent.com/d3/d3-hexbin/master/img/color.jpg": {
+    "file": "2ee0371c073db9f6ea2886254feb91fd2019af96.jpg",
+    "ct": ""
+  },
+  "https://raw.githubusercontent.com/d3/d3-hexbin/master/img/bivariate.jpg": {
+    "file": "9d9127418ee2f4ebe7ee5d593d115c7dc4ebedfe.jpg",
+    "ct": ""
+  },
+  "https://raw.githubusercontent.com/Leaflet/Leaflet.markercluster/master/example/map.png": {
+    "file": "a2dd3c389d196afedfb4e3e4945809c26da0e711.png",
+    "ct": ""
+  },
+  "https://raw.githubusercontent.com/chartjs/chartjs-plugin-datalabels/master/docs/assets/align.png": {
+    "file": "0f83d3e97771495b953431123ab1b8d7e0f992a5.png",
+    "ct": ""
+  },
+  "https://raw.githubusercontent.com/chartjs/chartjs-plugin-datalabels/master/docs/assets/anchor.png": {
+    "file": "f02d95838dc354f7ff68db39b2ac2877a28e6578.png",
+    "ct": ""
+  },
+  "https://raw.githubusercontent.com/chartjs/chartjs-plugin-annotation/master/docs/guide/banner.png": {
+    "file": "12736fa79db1518d87dcfba5b56cbf072a3e8f8f.png",
+    "ct": ""
+  },
+  "https://raw.githubusercontent.com/chartjs/chartjs-plugin-zoom/master/test/fixtures/zoom/drag.png": {
+    "file": "1c8311a82d3b49c7aecbbdd7071998d051e4e447.png",
+    "ct": ""
+  }
+}
