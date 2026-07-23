@@ -2,6 +2,7 @@ node_modules
 srv
 *.tar
 .git
+.media-cache-branch
 docs
 *-report.txt
 FINDINGS.md

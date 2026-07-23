@@ -9,9 +9,12 @@ min-cache/
 .min-cache/
 
 # Persistent screenshot cache (populated by fetch.mjs / preload-media.mjs).
-# Kept locally to avoid re-downloading (and 429ing) images across rebuilds.
+# Third-party content we do NOT own; kept OFF main to avoid binary churn and
+# maintained on the orphan `media-cache` branch instead (see scripts/media-cache-branch.sh).
+# The image files stay ignored here; the ownership-disclaimer README is kept visible.
 media-cache/*
 !media-cache/.gitkeep
+!media-cache/README.md
 
 # Docker image export tarballs
 *.tar
@@ -29,3 +32,6 @@ tmp/
 # OS / editor cruft
 .DS_Store
 *.log
+
+# CI-only: transient checkout of the media-cache branch
+.media-cache-branch/
