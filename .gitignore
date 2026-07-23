@@ -8,6 +8,11 @@ srv/
 min-cache/
 .min-cache/
 
+# Persistent screenshot cache (populated by fetch.mjs / preload-media.mjs).
+# Kept locally to avoid re-downloading (and 429ing) images across rebuilds.
+media-cache/*
+!media-cache/.gitkeep
+
 # Docker image export tarballs
 *.tar
 

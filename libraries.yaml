@@ -57,7 +57,7 @@
 libraries:
   # --- Charts / plotting ---
   - name: recharts
-    versions: ["2.15.4", "3.9.2"]        # v2/v3 both in use (breaking API changes)
+    versions: ["2.15.4", "3.10.0"]        # v2/v3 both in use (breaking API changes)
     tags: ["chart", "charts", "react", "bar chart", "line chart", "area chart", "pie chart", "scatter chart", "radar chart", "composable", "svg", "dataviz", "data visualization"]
     related:
       - { name: d3, kind: companion }
@@ -130,7 +130,7 @@ libraries:
         caption: Node-graph dashboard built with React Flow
     tags: ["graph", "node editor", "flow", "flowchart", "diagram", "react flow", "nodes", "edges", "workflow", "dag", "react"]
   - name: elkjs
-    versions: ["0.11.1"]
+    versions: ["0.12.0"]
     tags: ["graph", "layout", "graph layout", "layered layout", "automatic layout", "diagram", "elk"]
   - name: react-force-graph-2d
     versions: ["1.29.1"]
@@ -196,7 +196,7 @@ libraries:
     versions: ["5.5.4"]
     tags: ["csv", "csv parser", "parse csv", "delimited", "tsv", "data", "import", "streaming"]
   - name: xlsx
-    versions: ["0.18.5"]
+    versions: ["0.20.2"]
     tags: ["excel", "xlsx", "spreadsheet", "sheetjs", "workbook", "xls", "csv", "ods", "data", "import", "export"]
   - name: exceljs
     versions: ["4.4.0"]

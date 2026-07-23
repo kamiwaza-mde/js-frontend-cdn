@@ -7,6 +7,7 @@
   "scripts": {
     "fetch": "node scripts/fetch.mjs",
     "update": "node scripts/fetch.mjs --update",
+    "preload-media": "node scripts/preload-media.mjs",
     "catalog": "node scripts/build-catalog.mjs",
     "check-updates": "node scripts/check-updates.mjs",
     "rebuild": "bash scripts/rebuild.sh",

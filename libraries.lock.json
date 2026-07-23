@@ -22,7 +22,7 @@
     "d3-sankey@0.12.3",
     "d3@7.9.0",
     "dexie@4.4.4",
-    "elkjs@0.11.1",
+    "elkjs@0.12.0",
     "exceljs@4.4.0",
     "framer-motion@11.18.2",
     "framer-motion@12.42.2",
@@ -47,9 +47,9 @@
     "react-plotly.js@2.6.0",
     "react-plotly.js@4.0.0",
     "recharts@2.15.4",
-    "recharts@3.9.2",
+    "recharts@3.10.0",
     "vis-network@10.1.0",
-    "xlsx@0.18.5"
+    "xlsx@0.20.2"
   ],
   "packages": {
     "@babel/runtime@7.29.7": {
@@ -725,8 +725,8 @@
       "publishDate": "2024-12-14T08:43:59.662Z",
       "dependencies": {
         "leaflet": "1.9.4",
-        "react": "19.2.7",
-        "react-dom": "19.2.7"
+        "react": "19.2.8",
+        "react-dom": "19.2.8"
       }
     },
     "@reduxjs/toolkit@2.12.0": {
@@ -1044,8 +1044,8 @@
       "integrity": "sha512-KMDTjtWESXxHS4uqWxjsvgQUHvuL3Z6SdKe68o7Nxma2qUfuyH3x4TCkIqGn3FQTrFvZLWvTnSAbGvtm+Kd13A==",
       "publishDate": "2026-04-11T00:17:28.297Z",
       "dependencies": {
-        "react": "19.2.7",
-        "react-dom": "19.2.7"
+        "react": "19.2.8",
+        "react-dom": "19.2.8"
       }
     },
     "@vis.gl/react-maplibre@8.1.1": {
@@ -1056,8 +1056,8 @@
       "publishDate": "2026-04-11T00:17:28.228Z",
       "dependencies": {
         "@maplibre/maplibre-gl-style-spec": "19.3.3",
-        "react": "19.2.7",
-        "react-dom": "19.2.7"
+        "react": "19.2.8",
+        "react-dom": "19.2.8"
       }
     },
     "@xyflow/react@12.11.2": {
@@ -1070,8 +1070,8 @@
         "classcat": "5.0.5",
         "zustand": "4.5.7",
         "@xyflow/system": "0.0.79",
-        "react": "19.2.7",
-        "react-dom": "19.2.7"
+        "react": "19.2.8",
+        "react-dom": "19.2.8"
       }
     },
     "@xyflow/system@0.0.79": {
@@ -1114,14 +1114,6 @@
       "tarball": "https://registry.npmjs.org/acorn/-/acorn-7.4.1.tgz",
       "integrity": "sha512-nQyp0o1/mNdbTO1PO6kHkwSrmgZ0MT/jCCpNiwbUjGoRN4dlBhqJtoQuCnEOKzgTVwg0ZWiCoQy6SxMebQVh8A==",
       "publishDate": "2020-10-05T07:53:26.858Z",
-      "dependencies": {}
-    },
-    "adler-32@1.3.1": {
-      "name": "adler-32",
-      "version": "1.3.1",
-      "tarball": "https://registry.npmjs.org/adler-32/-/adler-32-1.3.1.tgz",
-      "integrity": "sha512-ynZ4w/nUUv5rrsR8UUGoe1VC9hZj6V5hU9Qw1HlMDJGEJw5S7TfTErWTjMys6M7vr0YWcPqs3qAr4ss0nDfP+A==",
-      "publishDate": "2022-03-30T02:30:17.495Z",
       "dependencies": {}
     },
     "archiver-utils@2.1.0": {
@@ -1437,17 +1429,6 @@
         "tinycolor2": "1.6.0"
       }
     },
-    "cfb@1.2.2": {
-      "name": "cfb",
-      "version": "1.2.2",
-      "tarball": "https://registry.npmjs.org/cfb/-/cfb-1.2.2.tgz",
-      "integrity": "sha512-KfdUZsSOw19/ObEWasvBP/Ac4reZvAGauZhs6S/gqNhXhI7cKwvlH7ulj+dOEYnca4bm4SGo8C1bTAQvnTjgQA==",
-      "publishDate": "2022-04-06T06:59:33.572Z",
-      "dependencies": {
-        "adler-32": "1.3.1",
-        "crc-32": "1.2.2"
-      }
-    },
     "chainsaw@0.1.0": {
       "name": "chainsaw",
       "version": "0.1.0",
@@ -1540,14 +1521,6 @@
         "@codemirror/autocomplete": "6.20.3"
       }
     },
-    "codepage@1.15.0": {
-      "name": "codepage",
-      "version": "1.15.0",
-      "tarball": "https://registry.npmjs.org/codepage/-/codepage-1.15.0.tgz",
-      "integrity": "sha512-3g6NUTPd/YtuuGrhMnOMRjFc+LJw/bnMp3+0r/Wcz3IXUuCosKRJvMphm5+Q+bvTVGcJJuRvVLuYba+WojaFaA==",
-      "publishDate": "2021-07-29T21:16:14.152Z",
-      "dependencies": {}
-    },
     "color-alpha@1.1.3": {
       "name": "color-alpha",
       "version": "1.1.3",
@@ -1576,12 +1549,12 @@
       "publishDate": "2018-09-21T10:48:56.546Z",
       "dependencies": {}
     },
-    "color-name@2.1.0": {
+    "color-name@2.1.1": {
       "name": "color-name",
-      "version": "2.1.0",
-      "tarball": "https://registry.npmjs.org/color-name/-/color-name-2.1.0.tgz",
-      "integrity": "sha512-1bPaDNFm0axzE4MEAzKPuqKWeRaT43U/hyxKPBdqTfmPF+d6n7FSoTFxLVULUJOmiLp01KjhIPPH+HrXZJN4Rg==",
-      "publishDate": "2025-11-12T15:36:02.540Z",
+      "version": "2.1.1",
+      "tarball": "https://registry.npmjs.org/color-name/-/color-name-2.1.1.tgz",
+      "integrity": "sha512-p2FdgwVx1a9yWBHP2wI0VgShkDpgN4kZISkxdNipGBJWpa5G6b04OINlVWCyJj0JmfvcPrgqt95E9k8yvaOJFg==",
+      "publishDate": "2026-07-22T15:38:35.512Z",
       "dependencies": {}
     },
     "color-normalize@1.5.0": {
@@ -1592,8 +1565,8 @@
       "publishDate": "2019-07-02T01:16:44.405Z",
       "dependencies": {
         "clamp": "1.0.1",
-        "color-rgba": "2.4.0",
-        "dtype": "2.0.0"
+        "dtype": "2.0.0",
+        "color-rgba": "2.4.0"
       }
     },
     "color-normalize@1.5.2": {
@@ -1603,8 +1576,8 @@
       "integrity": "sha512-yYMIoyFJmUoKbCK6sBShljBWfkt8DXVfaZJn9/zvRJkF9eQJDbZhcYC6LdOVy40p4tfVwYYb9cXl8oqpu7pzBw==",
       "publishDate": "2020-10-02T02:38:14.433Z",
       "dependencies": {
-        "color-rgba": "2.4.0",
-        "dtype": "2.0.0"
+        "dtype": "2.0.0",
+        "color-rgba": "2.4.0"
       }
     },
     "color-parse@1.4.3": {
@@ -1617,14 +1590,14 @@
         "color-name": "1.1.4"
       }
     },
-    "color-parse@2.0.2": {
+    "color-parse@2.1.1": {
       "name": "color-parse",
-      "version": "2.0.2",
-      "tarball": "https://registry.npmjs.org/color-parse/-/color-parse-2.0.2.tgz",
-      "integrity": "sha512-eCtOz5w5ttWIUcaKLiktF+DxZO1R9KLNY/xhbV6CkhM7sR3GhVghmt6X6yOnzeaM24po+Z9/S1apbXMwA3Iepw==",
-      "publishDate": "2024-03-15T16:50:24.081Z",
+      "version": "2.1.1",
+      "tarball": "https://registry.npmjs.org/color-parse/-/color-parse-2.1.1.tgz",
+      "integrity": "sha512-AOfIXuEv5RNlxTnPYLxR/V49OsSbT0QQxn7PUsx/H/8oQ0kfxymxbEEyJCkVcteo4d2dJhk4b18ppFJZQN+hxQ==",
+      "publishDate": "2026-07-22T15:38:09.908Z",
       "dependencies": {
-        "color-name": "2.1.0"
+        "color-name": "2.1.1"
       }
     },
     "color-rgba@2.4.0": {
@@ -1645,7 +1618,7 @@
       "integrity": "sha512-PPwZYkEY3M2THEHHV6Y95sGUie77S7X8v+h1r6LSAPF3/LL2xJ8duUXSrkic31Nzc4odPwHgUbiX/XuTYzQHQg==",
       "publishDate": "2023-09-15T19:09:26.977Z",
       "dependencies": {
-        "color-parse": "2.0.2",
+        "color-parse": "2.1.1",
         "color-space": "2.3.2"
       }
     },
@@ -2590,12 +2563,12 @@
         "strongly-connected-components": "1.0.1"
       }
     },
-    "elkjs@0.11.1": {
+    "elkjs@0.12.0": {
       "name": "elkjs",
-      "version": "0.11.1",
-      "tarball": "https://registry.npmjs.org/elkjs/-/elkjs-0.11.1.tgz",
-      "integrity": "sha512-zxxR9k+rx5ktMwT/FwyLdPCrq7xN6e4VGGHH8hA01vVYKjTFik7nHOxBnAYtrgYUB1RpAiLvA1/U2YraWxyKKg==",
-      "publishDate": "2026-03-03T12:21:48.463Z",
+      "version": "0.12.0",
+      "tarball": "https://registry.npmjs.org/elkjs/-/elkjs-0.12.0.tgz",
+      "integrity": "sha512-YZcKynxVxYoKIOEpywEPwCFdg+BTbxQRNf3pbwdDCvc8O3kQD8bmIwSxKU1eOTVc4Xo+VG9Te+575mlfvOrhEQ==",
+      "publishDate": "2026-07-17T08:07:54.693Z",
       "dependencies": {}
     },
     "end-of-stream@1.4.5": {
@@ -2912,14 +2885,6 @@
         "kapsule": "1.16.3",
         "lodash-es": "4.18.1"
       }
-    },
-    "frac@1.1.2": {
-      "name": "frac",
-      "version": "1.1.2",
-      "tarball": "https://registry.npmjs.org/frac/-/frac-1.1.2.tgz",
-      "integrity": "sha512-w/XBfkibaTl3YDqASwfDUqkna4Z2p9cFSr1aHDt0WoMTECnRfBOv2WArlZILlqgWlmdIlALXGpM2AOhEk5W3IA==",
-      "publishDate": "2018-02-20T21:06:16.836Z",
-      "dependencies": {}
     },
     "framer-motion@11.18.2": {
       "name": "framer-motion",
@@ -4415,49 +4380,49 @@
       "integrity": "sha512-r17/w3Ob/E+A1vqN382PV/6Dz+IAxAsxNCpWcnGfGFLqE0M6vPUa+ve7HPhivrl9LMicZg2Fy0U5GbpauHo32A==",
       "publishDate": "2026-07-03T13:49:30.972Z",
       "dependencies": {
-        "@plotly/d3": "3.8.2",
-        "@plotly/d3-sankey": "0.7.2",
-        "@plotly/d3-sankey-circular": "0.33.1",
-        "@plotly/mapbox-gl": "1.13.4",
-        "@plotly/regl": "2.1.2",
-        "@turf/area": "7.3.5",
-        "@turf/bbox": "7.3.5",
-        "@turf/centroid": "7.3.5",
-        "base64-arraybuffer": "1.0.2",
-        "color-normalize": "1.5.0",
-        "color-rgba": "3.0.0",
-        "country-regex": "1.1.0",
-        "d3-force": "1.2.1",
-        "d3-format": "1.4.5",
         "d3-geo": "1.12.1",
-        "d3-geo-projection": "2.9.0",
-        "d3-hierarchy": "1.1.9",
-        "d3-interpolate": "3.0.1",
         "d3-time": "1.1.0",
-        "d3-time-format": "2.3.0",
-        "fast-isnumeric": "1.1.4",
         "gl-mat4": "1.2.0",
         "gl-text": "1.4.0",
+        "d3-force": "1.2.1",
+        "d3-format": "1.4.5",
         "has-hover": "1.0.1",
-        "has-passive-events": "1.0.0",
         "is-mobile": "4.0.0",
+        "@plotly/d3": "3.8.2",
+        "@turf/area": "7.3.5",
+        "@turf/bbox": "7.3.5",
+        "color-rgba": "3.0.0",
+        "polybooljs": "1.2.2",
+        "regl-splom": "1.0.14",
+        "tinycolor2": "1.6.0",
         "maplibre-gl": "4.7.1",
+        "regl-line2d": "3.1.3",
+        "@plotly/regl": "2.1.2",
+        "d3-hierarchy": "1.1.9",
+        "regl-error2d": "2.0.12",
+        "svg-path-sdf": "1.1.3",
+        "country-regex": "1.1.0",
+        "webgl-context": "2.2.0",
+        "@turf/centroid": "7.3.5",
+        "d3-interpolate": "3.0.1",
+        "d3-time-format": "2.3.0",
+        "fast-isnumeric": "1.1.4",
+        "parse-svg-path": "0.1.2",
+        "regl-scatter2d": "3.4.0",
+        "color-normalize": "1.5.0",
+        "topojson-client": "3.1.0",
+        "world-calendars": "1.0.4",
+        "point-in-polygon": "1.1.0",
+        "probe-image-size": "7.3.0",
+        "@plotly/d3-sankey": "0.7.2",
+        "@plotly/mapbox-gl": "1.13.4",
+        "d3-geo-projection": "2.9.0",
+        "base64-arraybuffer": "1.0.2",
+        "has-passive-events": "1.0.0",
         "mouse-event-offset": "3.0.2",
         "native-promise-only": "0.8.1",
-        "parse-svg-path": "0.1.2",
-        "point-in-polygon": "1.1.0",
-        "polybooljs": "1.2.2",
-        "probe-image-size": "7.3.0",
-        "regl-error2d": "2.0.12",
-        "regl-line2d": "3.1.3",
-        "regl-scatter2d": "3.4.0",
-        "regl-splom": "1.0.14",
-        "strongly-connected-components": "1.0.1",
-        "svg-path-sdf": "1.1.3",
-        "tinycolor2": "1.6.0",
-        "topojson-client": "3.1.0",
-        "webgl-context": "2.2.0",
-        "world-calendars": "1.0.4"
+        "@plotly/d3-sankey-circular": "0.33.1",
+        "strongly-connected-components": "1.0.1"
       }
     },
     "point-in-polygon@1.1.0": {
@@ -4574,7 +4539,7 @@
       "publishDate": "2025-10-27T16:41:52.213Z",
       "dependencies": {
         "chart.js": "4.5.1",
-        "react": "19.2.7"
+        "react": "19.2.8"
       }
     },
     "react-dom@18.3.1": {
@@ -4589,15 +4554,15 @@
         "react": "18.3.1"
       }
     },
-    "react-dom@19.2.7": {
+    "react-dom@19.2.8": {
       "name": "react-dom",
-      "version": "19.2.7",
-      "tarball": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.7.tgz",
-      "integrity": "sha512-t0BRVXvbiE/o20Hfw669rLbMCDWtYZLvmJigy2f0MxsXF+71pxhR3xOkspmsO8h3ZlNzyibAmtCa3l4lYKk6gQ==",
-      "publishDate": "2026-06-01T18:01:02.438Z",
+      "version": "19.2.8",
+      "tarball": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.8.tgz",
+      "integrity": "sha512-rVprimfGBG3DR+Tq0IQG2DT5PxKth1WIGDmj5yPmlzr4YBe7uyE+Du4oVqTDXZSHGGGXRtTJEGSSePyQCMBglQ==",
+      "publishDate": "2026-07-21T15:41:41.267Z",
       "dependencies": {
         "scheduler": "0.27.0",
-        "react": "19.2.7"
+        "react": "19.2.8"
       }
     },
     "react-force-graph-2d@1.29.1": {
@@ -4610,7 +4575,7 @@
         "force-graph": "1.51.4",
         "prop-types": "15.8.1",
         "react-kapsule": "2.6.0",
-        "react": "19.2.7"
+        "react": "19.2.8"
       }
     },
     "react-is@16.13.1": {
@@ -4629,12 +4594,12 @@
       "publishDate": "2024-04-26T16:43:05.719Z",
       "dependencies": {}
     },
-    "react-is@19.2.7": {
+    "react-is@19.2.8": {
       "name": "react-is",
-      "version": "19.2.7",
-      "tarball": "https://registry.npmjs.org/react-is/-/react-is-19.2.7.tgz",
-      "integrity": "sha512-kZFnouyVv7eP/Phmrlo9FK+zcAdriZJvzxXHF1Sl1P377WSGe2G/JxVolhTrB/jeV47lKImhNUsijjHAAbcl/A==",
-      "publishDate": "2026-06-01T18:01:27.696Z",
+      "version": "19.2.8",
+      "tarball": "https://registry.npmjs.org/react-is/-/react-is-19.2.8.tgz",
+      "integrity": "sha512-s5un28nYxKJw5gvUHyW5PCC28CvBqLu9r3cWgzHT4Vo/5fqqkFcdRYsGcKf50WMPpjjFZS5d76fn3YCo2njKwQ==",
+      "publishDate": "2026-07-21T15:42:03.130Z",
       "dependencies": {}
     },
     "react-kapsule@2.6.0": {
@@ -4645,7 +4610,7 @@
       "publishDate": "2026-06-17T10:34:43.175Z",
       "dependencies": {
         "jerrypick": "1.1.2",
-        "react": "19.2.7"
+        "react": "19.2.8"
       }
     },
     "react-leaflet@4.2.1": {
@@ -4670,8 +4635,8 @@
       "dependencies": {
         "@react-leaflet/core": "3.0.0",
         "leaflet": "1.9.4",
-        "react": "19.2.7",
-        "react-dom": "19.2.7"
+        "react": "19.2.8",
+        "react-dom": "19.2.8"
       }
     },
     "react-map-gl@8.1.1": {
@@ -4683,8 +4648,8 @@
       "dependencies": {
         "@vis.gl/react-mapbox": "8.1.1",
         "@vis.gl/react-maplibre": "8.1.1",
-        "react": "19.2.7",
-        "react-dom": "19.2.7"
+        "react": "19.2.8",
+        "react-dom": "19.2.8"
       }
     },
     "react-pdf@10.4.1": {
@@ -4702,8 +4667,8 @@
         "pdfjs-dist": "5.4.296",
         "tiny-invariant": "1.3.3",
         "warning": "4.0.3",
-        "react": "19.2.7",
-        "react-dom": "19.2.7"
+        "react": "19.2.8",
+        "react-dom": "19.2.8"
       }
     },
     "react-pdf@9.2.1": {
@@ -4721,8 +4686,8 @@
         "tiny-invariant": "1.3.3",
         "make-event-props": "1.6.2",
         "make-cancellable-promise": "1.3.2",
-        "react": "19.2.7",
-        "react-dom": "19.2.7"
+        "react": "19.2.8",
+        "react-dom": "19.2.8"
       }
     },
     "react-plotly.js@2.6.0": {
@@ -4733,7 +4698,7 @@
       "publishDate": "2022-09-07T22:53:00.783Z",
       "dependencies": {
         "prop-types": "15.8.1",
-        "react": "19.2.7",
+        "react": "19.2.8",
         "plotly.js": "3.7.0"
       }
     },
@@ -4745,7 +4710,7 @@
       "publishDate": "2026-06-18T19:04:31.662Z",
       "dependencies": {
         "plotly.js": "3.7.0",
-        "react": "19.2.7"
+        "react": "19.2.8"
       }
     },
     "react-redux@9.3.0": {
@@ -4757,7 +4722,7 @@
       "dependencies": {
         "@types/use-sync-external-store": "0.0.6",
         "use-sync-external-store": "1.6.0",
-        "react": "19.2.7"
+        "react": "19.2.8"
       }
     },
     "react-smooth@4.0.4": {
@@ -4770,8 +4735,8 @@
         "fast-equals": "5.4.1",
         "prop-types": "15.8.1",
         "react-transition-group": "4.4.5",
-        "react": "19.2.7",
-        "react-dom": "19.2.7"
+        "react": "19.2.8",
+        "react-dom": "19.2.8"
       }
     },
     "react-transition-group@4.4.5": {
@@ -4785,8 +4750,8 @@
         "dom-helpers": "5.2.1",
         "loose-envify": "1.4.0",
         "prop-types": "15.8.1",
-        "react": "19.2.7",
-        "react-dom": "19.2.7"
+        "react": "19.2.8",
+        "react-dom": "19.2.8"
       }
     },
     "react@18.3.1": {
@@ -4799,12 +4764,12 @@
         "loose-envify": "1.4.0"
       }
     },
-    "react@19.2.7": {
+    "react@19.2.8": {
       "name": "react",
-      "version": "19.2.7",
-      "tarball": "https://registry.npmjs.org/react/-/react-19.2.7.tgz",
-      "integrity": "sha512-HNe9WslTbXmFK8o8cmwgAeJFSBvt1bPdHCVKtaaV+WlAN36mpT4hcRpwbf3fY56ar2oIXzsBpOAiIRHAdY0OlQ==",
-      "publishDate": "2026-06-01T18:00:48.323Z",
+      "version": "19.2.8",
+      "tarball": "https://registry.npmjs.org/react/-/react-19.2.8.tgz",
+      "integrity": "sha512-PWaYA1L/q9u2u7xYQi+Y3L3Yfnie7XyLeaJICV1MGD6LprsBxcAqGjYyr0eY3p+QdsA+x/Irkt4Qif8D63+Sbw==",
+      "publishDate": "2026-07-21T15:41:28.716Z",
       "dependencies": {}
     },
     "readable-stream@1.0.34": {
@@ -4883,16 +4848,16 @@
         "recharts-scale": "0.4.5",
         "tiny-invariant": "1.3.3",
         "victory-vendor": "36.9.2",
-        "react": "19.2.7",
-        "react-dom": "19.2.7"
+        "react": "19.2.8",
+        "react-dom": "19.2.8"
       }
     },
-    "recharts@3.9.2": {
+    "recharts@3.10.0": {
       "name": "recharts",
-      "version": "3.9.2",
-      "tarball": "https://registry.npmjs.org/recharts/-/recharts-3.9.2.tgz",
-      "integrity": "sha512-G4fy+Pk46RaXgwWMh+Nzhyo/lbFAVqXo9gtetlyehe6Ehge9CsgDuOTwQDD+i1+llaLktNBiNq4bhnGlDRXFtw==",
-      "publishDate": "2026-07-04T03:09:25.298Z",
+      "version": "3.10.0",
+      "tarball": "https://registry.npmjs.org/recharts/-/recharts-3.10.0.tgz",
+      "integrity": "sha512-wulMvfncpIlmu2uFtRU/mE5/+NiVtASXkw2KdwJTdHs3WsASX0WxZlX+rpKgyn5BDbIhkPtCpUKkB9XNK5KE0w==",
+      "publishDate": "2026-07-20T20:33:58.663Z",
       "dependencies": {
         "@reduxjs/toolkit": "2.12.0",
         "clsx": "2.1.1",
@@ -4905,9 +4870,9 @@
         "tiny-invariant": "1.3.3",
         "use-sync-external-store": "1.6.0",
         "victory-vendor": "37.3.6",
-        "react": "19.2.7",
-        "react-dom": "19.2.7",
-        "react-is": "19.2.7"
+        "react": "19.2.8",
+        "react-dom": "19.2.8",
+        "react-is": "19.2.8"
       }
     },
     "redux-thunk@3.1.0": {
@@ -5209,16 +5174,6 @@
       "publishDate": "2017-11-19T15:54:55.354Z",
       "dependencies": {
         "extend-shallow": "3.0.2"
-      }
-    },
-    "ssf@0.11.2": {
-      "name": "ssf",
-      "version": "0.11.2",
-      "tarball": "https://registry.npmjs.org/ssf/-/ssf-0.11.2.tgz",
-      "integrity": "sha512-+idbmIXoYET47hH+d7dfm2epdOMUDjqcB4648sTZ+t2JwoyBFL/insLfB/racrDmsKB3diwsDA696pZMieAC5g==",
-      "publishDate": "2020-06-27T22:56:33.923Z",
-      "dependencies": {
-        "frac": "1.1.2"
       }
     },
     "stack-trace@0.0.9": {
@@ -5602,7 +5557,7 @@
       "integrity": "sha512-Pp6GSwGP/NrPIrxVFAIkOQeyw8lFenOHijQWkUTrDvrF4ALqylP2C/KCkeS9dpUM3KvYRQhna5vt7IL95+ZQ9w==",
       "publishDate": "2025-10-01T21:39:12.499Z",
       "dependencies": {
-        "react": "19.2.7"
+        "react": "19.2.8"
       }
     },
     "util-deprecate@1.0.2": {
@@ -5770,22 +5725,6 @@
         "isexe": "3.1.5"
       }
     },
-    "wmf@1.0.2": {
-      "name": "wmf",
-      "version": "1.0.2",
-      "tarball": "https://registry.npmjs.org/wmf/-/wmf-1.0.2.tgz",
-      "integrity": "sha512-/p9K7bEh0Dj6WbXg4JG0xvLQmIadrner1bi45VMJTfnbVHsc7yIajZyoSoK60/dtVBs12Fm6WkUI5/3WAVsNMw==",
-      "publishDate": "2020-03-16T16:32:17.663Z",
-      "dependencies": {}
-    },
-    "word@0.3.0": {
-      "name": "word",
-      "version": "0.3.0",
-      "tarball": "https://registry.npmjs.org/word/-/word-0.3.0.tgz",
-      "integrity": "sha512-OELeY0Q61OXpdUfTp+oweA/vtLVg5VDOXh+3he3PNzLGG/y0oylSOC1xRVj0+l4vQ3tj/bB1HVHv1ocXkQceFA==",
-      "publishDate": "2020-06-28T06:26:00.106Z",
-      "dependencies": {}
-    },
     "world-calendars@1.0.4": {
       "name": "world-calendars",
       "version": "1.0.4",
@@ -5803,22 +5742,6 @@
       "integrity": "sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==",
       "publishDate": "2016-05-17T23:30:52.415Z",
       "dependencies": {}
-    },
-    "xlsx@0.18.5": {
-      "name": "xlsx",
-      "version": "0.18.5",
-      "tarball": "https://registry.npmjs.org/xlsx/-/xlsx-0.18.5.tgz",
-      "integrity": "sha512-dmg3LCjBPHZnQp5/F/+nnTa+miPJxUXB6vtk42YjBBKayDNagxGEeIdWApkYPOf3Z3pm3k62Knjzp7lMeTEtFQ==",
-      "publishDate": "2022-03-24T14:23:09.623Z",
-      "dependencies": {
-        "cfb": "1.2.2",
-        "ssf": "0.11.2",
-        "wmf": "1.0.2",
-        "word": "0.3.0",
-        "crc-32": "1.2.2",
-        "adler-32": "1.3.1",
-        "codepage": "1.15.0"
-      }
     },
     "xmlchars@2.2.0": {
       "name": "xmlchars",

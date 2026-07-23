@@ -345,6 +345,49 @@ exactly as in the container. (Plain `npx serve srv` only previews the archive + 
 JSON, not the search UI.) Add `npm run security` beforehand if you want the vulnerability
 badges populated locally (needs Trivy on the host).
 
+### Screenshot cache
+
+Screenshots declared in `libraries.yaml` are downloaded by `scripts/fetch.mjs` and archived
+under `/media`. Because `srv/` is regenerated on every build, downloads are kept in a
+**persistent, URL-keyed cache at `media-cache/`** (outside `srv/`) so they survive rebuilds.
+Only cache **misses** hit the network — a rebuild never re-pulls (and never re-`429`s on)
+images already cached. Each image is keyed by a hash of its source URL, so identical URLs
+shared by multiple libraries are stored once, and `media-cache/index.json` maps every URL to
+its cached file. The cache is `.gitignore`d (only `.gitkeep` is tracked); it lives on your
+host and is reused across builds.
+
+**When the cache is created / updated.** Only the **host npm commands** write to
+`media-cache/`. The Docker build is a **read-only consumer** — `media-cache/` is `COPY`ed
+into the builder so image builds reuse it, but a build alone never adds to your on-disk
+cache (its writes land in the throwaway builder layer).
+
+| Command | Runs where | Effect on `media-cache/` |
+| --- | --- | --- |
+| `npm run fetch` / `npm run update` | host | **creates + updates** — downloads any missing images, then reuses them next time |
+| `npm run preload-media` | host | **warms** — seeds the cache from an already-built container, no re-downloading |
+| `npm run rebuild` / `docker build` | builder stage | **read-only** — reuses the host cache; misses download inside the (discarded) build layer |
+
+**Creating / updating** (host, needs internet only for misses):
+
+```bash
+npm run fetch     # downloads any screenshots not yet cached; re-run is a no-op for cached ones
+npm run update    # re-resolves the closure and does the same for screenshots
+```
+
+**Warming from an existing container** (no downloads — the container only needs to *exist*,
+running or stopped). Use this to recover the cache after a fresh clone or when the source
+hosts are rate-limiting:
+
+```bash
+npm run preload-media                 # seed from the `js-cdn` container
+npm run preload-media -- my-container # seed from a differently-named container
+```
+
+Typical first-time flow: warm the cache once (`preload-media`, or a plain `fetch` with
+internet), after which every `npm run rebuild` is fully offline for screenshots. Adding a new
+screenshot URL to `libraries.yaml` is a cache miss, so the next host `fetch`/`update`
+downloads just that one and caches it.
+
 ## Image size
 
 Because the image contains the full dependency closure (currently ~43 roots → ~600

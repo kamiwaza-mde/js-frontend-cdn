@@ -35,6 +35,12 @@ const LOCKFILE = path.join(ROOT, 'libraries.lock.json');
 const SRV = path.join(ROOT, 'srv');
 const NPM_DIR = path.join(SRV, 'npm');
 const MEDIA_DIR = path.join(SRV, 'media');
+// Persistent screenshot cache, keyed by source URL. Lives OUTSIDE srv/ (which is
+// gitignored build output, wiped every rebuild) so downloaded images survive across
+// builds — only cache misses hit the network. Commit it for fully offline/reproducible
+// builds. See scripts/preload-media.mjs to seed it from an existing container.
+const MEDIA_CACHE = path.join(ROOT, 'media-cache');
+const CACHE_INDEX = path.join(MEDIA_CACHE, 'index.json');
 // Cap per-screenshot download size so a stray large asset can't bloat the image.
 const MAX_IMG_BYTES = Number(process.env.MAX_IMG_BYTES || 5_000_000);
 // Descriptive User-Agent for screenshot downloads. Some hosts (e.g. Wikimedia) refuse or
@@ -229,11 +235,48 @@ async function fetchImage(url) {
   }
 }
 
+const urlHash = (url) => createHash('sha1').update(url).digest('hex');
+async function fileExists(p) { try { await fs.access(p); return true; } catch { return false; } }
+
+// Read a screenshot's bytes: from the persistent cache on a hit, otherwise download
+// once (validating type/size) and populate the cache. Returns {buf, ext} or null on a
+// miss that also failed to download. Mutates `index`/sets `stats` for reporting.
+async function getScreenshot(url, index, stats) {
+  const cached = index[url];
+  if (cached) {
+    const p = path.join(MEDIA_CACHE, cached.file);
+    if (await fileExists(p)) {
+      stats.hits++;
+      return { buf: await fs.readFile(p), ext: path.extname(cached.file) || '.png' };
+    }
+    // Index entry with a missing file (cache pruned) — fall through and re-fetch.
+  }
+  await sleep(300);                       // be polite — avoid tripping host rate limits
+  const res = await fetchImage(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const ct = (res.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+  if (ct && !ct.startsWith('image/')) throw new Error(`not an image (${ct})`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.length > MAX_IMG_BYTES) throw new Error(`too large (${buf.length} bytes > ${MAX_IMG_BYTES})`);
+  const ext = IMG_EXT[ct] || extFromUrl(url) || '.png';
+  const file = `${urlHash(url)}${ext}`;
+  await fs.mkdir(MEDIA_CACHE, { recursive: true });
+  await fs.writeFile(path.join(MEDIA_CACHE, file), buf);
+  index[url] = { file, ct: ct || '' };
+  stats.fetched++;
+  stats.dirty = true;
+  return { buf, ext };
+}
+
 async function downloadScreenshots(libs) {
   await fs.rm(MEDIA_DIR, { recursive: true, force: true });
   const withShots = libs.filter((l) => Array.isArray(l.screenshots) && l.screenshots.length);
   if (!withShots.length) return {};
-  log(`fetching screenshots for ${withShots.length} librar${withShots.length === 1 ? 'y' : 'ies'}…`);
+  // URL-keyed cache: only misses touch the network, so a rebuild won't re-pull (and
+  // re-429) images we already have.
+  const index = (await readJsonIfExists(CACHE_INDEX)) || {};
+  const stats = { hits: 0, fetched: 0, failed: 0, dirty: false };
+  log(`resolving screenshots for ${withShots.length} librar${withShots.length === 1 ? 'y' : 'ies'} (cache: ${MEDIA_CACHE})…`);
   const media = {};
   for (const lib of withShots) {
     const slug = mediaSlug(lib.name);
@@ -243,31 +286,26 @@ async function downloadScreenshots(libs) {
       const entry = typeof raw === 'string' ? { url: raw } : (raw || {});
       const url = entry.url || entry.src;
       if (!url || !/^https?:/i.test(url)) { warn(`screenshot for ${lib.name}: missing/invalid url — skipped`); continue; }
+      let img;
       try {
-        await sleep(300);                       // be polite — avoid tripping host rate limits
-        const res = await fetchImage(url);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const ct = (res.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
-        if (ct && !ct.startsWith('image/')) throw new Error(`not an image (${ct})`);
-        const buf = Buffer.from(await res.arrayBuffer());
-        if (buf.length > MAX_IMG_BYTES) throw new Error(`too large (${buf.length} bytes > ${MAX_IMG_BYTES})`);
-        const ext = IMG_EXT[ct] || extFromUrl(url) || '.png';
-        await fs.mkdir(dir, { recursive: true });
-        const file = `${recs.length}${ext}`;
-        await fs.writeFile(path.join(dir, file), buf);
-        recs.push({
-          src: `/media/${slug}/${file}`,
-          caption: entry.caption || entry.alt || '',
-          alt: entry.alt || entry.caption || `${lib.name} screenshot`,
-        });
-      } catch (e) { warn(`screenshot for ${lib.name} (${url}): ${e.message || e} — skipped`); }
+        img = await getScreenshot(url, index, stats);
+      } catch (e) { warn(`screenshot for ${lib.name} (${url}): ${e.message || e} — skipped`); stats.failed++; continue; }
+      await fs.mkdir(dir, { recursive: true });
+      const file = `${recs.length}${img.ext}`;
+      await fs.writeFile(path.join(dir, file), img.buf);
+      recs.push({
+        src: `/media/${slug}/${file}`,
+        caption: entry.caption || entry.alt || '',
+        alt: entry.alt || entry.caption || `${lib.name} screenshot`,
+      });
     }
     if (recs.length) media[lib.name] = recs;
   }
+  if (stats.dirty) { await fs.mkdir(MEDIA_CACHE, { recursive: true }); await fs.writeFile(CACHE_INDEX, JSON.stringify(index, null, 2) + '\n'); }
   await fs.mkdir(MEDIA_DIR, { recursive: true });
   await fs.writeFile(path.join(MEDIA_DIR, 'media.json'), JSON.stringify(media, null, 2) + '\n');
   const n = Object.values(media).reduce((a, r) => a + r.length, 0);
-  log(`screenshots: ${n} image(s) archived under /media`);
+  log(`screenshots: ${n} image(s) under /media — ${stats.hits} from cache, ${stats.fetched} downloaded, ${stats.failed} failed`);
   return media;
 }
 

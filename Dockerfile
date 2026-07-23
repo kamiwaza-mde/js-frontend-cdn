@@ -13,6 +13,10 @@ RUN npm install --no-audit --no-fund
 COPY libraries.yaml ./
 COPY libraries.lock.json* ./
 COPY scripts ./scripts
+# Persistent screenshot cache (URL-keyed). Seeded on the host via `npm run preload-media`
+# and/or committed; only cache MISSES download during the build, so rebuilds don't re-pull
+# (and re-429 on) images we already have. Empty/absent is fine — fetch.mjs downloads then.
+COPY media-cache ./media-cache
 
 ARG FETCH_ARGS=""
 RUN node scripts/fetch.mjs ${FETCH_ARGS}
